@@ -8,6 +8,7 @@ const TABS = [
   { id: "details", label: "DETAILS" },
   { id: "characters", label: "CHARACTERS" },
   { id: "staff", label: "STAFF" },
+  { id: "watch", label: "WHERE TO WATCH" },
   { id: "reception", label: "RATINGS" },
   { id: "history", label: "HISTORY" },
   { id: "legacy", label: "LEGACY" },

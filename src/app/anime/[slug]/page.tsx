@@ -7,8 +7,10 @@ import { AnimeCard } from "@/components/ui/anime-card";
 import { HistoryTimeline } from "@/components/anime/history-timeline";
 import { DetailTabs } from "@/components/anime/detail-tabs";
 import { RatingForm } from "@/components/anime/rating-form";
+import { WatchOptions } from "@/components/anime/watch-options";
 import { getSessionUser } from "@/lib/auth";
-import { getIMDbRating, imdbSnapshotDate } from "@/lib/anime-imdb";
+import { getAnimeViewing } from "@/lib/anime-viewing";
+import { imdbSnapshotDate } from "@/lib/anime-imdb";
 import { getAnimeBySlug, getAnimeRecommendations, getAnimeSources, getUserAnimeRating } from "@/lib/data";
 import { FORMAT_LABELS, STATUS_LABELS } from "@/lib/format";
 import { formatDate, isValidUrl, truncate } from "@/lib/utils";
@@ -61,10 +63,7 @@ export default async function AnimeDetailPage({ params }: { params: Promise<{ sl
   const durationText = anime.duration ? `${anime.duration}m` : anime.episodeCount ? `${anime.episodeCount} eps` : "";
   const formatText = FORMAT_LABELS[anime.format] ?? anime.format;
   const metaLine = [anime.year, formatText, durationText].filter(Boolean).join(" • ");
-  const imdb = getIMDbRating(anime.slug);
-  const imdbUrl = imdb
-    ? `https://www.imdb.com/title/${imdb.id}/ratings/`
-    : `https://www.imdb.com/find/?q=${encodeURIComponent(anime.title)}&s=tt`;
+  const viewing = getAnimeViewing(anime.slug, anime.title);
   const ratingLogin = `/login?next=${encodeURIComponent(`/anime/${anime.slug}#section-reception`)}`;
 
   return (
@@ -128,9 +127,9 @@ export default async function AnimeDetailPage({ params }: { params: Promise<{ sl
               <span>{metaLine}</span>
               <a href="#section-reception" className="inline-flex items-center gap-1.5 text-amber-300 hover:underline">
                 <Star size={14} className="fill-current" aria-hidden="true" />
-                {imdb?.score === undefined
+                {viewing.imdb?.score === undefined
                   ? "IMDb · Rating unavailable"
-                  : `IMDb · ${imdb.score.toFixed(1)} / 10${imdb.seriesOverall ? " (series)" : ""}`}
+                  : `IMDb · ${viewing.imdb.score.toFixed(1)} / 10${viewing.imdb.seriesOverall ? " (series)" : ""}`}
               </a>
             </div>
 
@@ -305,6 +304,8 @@ export default async function AnimeDetailPage({ params }: { params: Promise<{ sl
 
           {/* Right Column: Information + Ratings + Popularity */}
           <div className="lg:col-span-4 flex flex-col gap-6">
+            <WatchOptions links={viewing.watch} availabilityUrl={viewing.availabilityUrl} />
+
             {/* RATINGS METRICS PANEL */}
             <section id="section-reception" className="rounded-xl border border-[#25282C] bg-[#111316] p-6">
               <h2 className="font-display text-xs font-bold uppercase tracking-[0.2em] text-[#666A70] mb-4">
@@ -324,24 +325,24 @@ export default async function AnimeDetailPage({ params }: { params: Promise<{ sl
                 </div>
                 <div className="border-l border-line pl-3">
                   <p className="text-xs font-medium text-muted">IMDb rating</p>
-                  {imdb?.score !== undefined && (
+                  {viewing.imdb?.score !== undefined && (
                     <>
-                      <a href={imdbUrl} className="mt-1 inline-flex items-center gap-1.5 font-display text-lg font-semibold text-paper hover:text-amber-300">
+                      <a href={viewing.imdbUrl} className="mt-1 inline-flex items-center gap-1.5 font-display text-lg font-semibold text-paper hover:text-amber-300">
                         <Star size={16} className="fill-amber-300 text-amber-300" aria-hidden="true" />
-                        {imdb.score.toFixed(1)} / 10
+                        {viewing.imdb.score.toFixed(1)} / 10
                       </a>
                       <p className="text-xs text-muted">
-                        {imdb.seriesOverall && "Series overall · "}
-                        {imdb.votes && `${imdb.votes.toLocaleString("en-IN")} votes · `}
+                        {viewing.imdb.seriesOverall && "Series overall · "}
+                        {viewing.imdb.votes && `${viewing.imdb.votes.toLocaleString("en-IN")} votes · `}
                         Snapshot {imdbSnapshotDate}
                       </p>
                     </>
                   )}
-                  {imdb?.score === undefined && (
+                  {viewing.imdb?.score === undefined && (
                     <>
-                      <p className="mt-1 text-sm text-muted">{imdb ? "No published score yet" : "Rating unavailable"}</p>
-                      <a href={imdbUrl} className="mt-1 inline-flex items-center gap-1 text-sm text-holo-400 hover:underline">
-                        {imdb ? "View on IMDb" : "Search IMDb"}
+                      <p className="mt-1 text-sm text-muted">{viewing.imdb ? "No published score yet" : "Rating unavailable"}</p>
+                      <a href={viewing.imdbUrl} className="mt-1 inline-flex items-center gap-1 text-sm text-holo-400 hover:underline">
+                        {viewing.imdb ? "View on IMDb" : "Search IMDb"}
                         <ArrowUpRight size={13} aria-hidden="true" />
                       </a>
                     </>
