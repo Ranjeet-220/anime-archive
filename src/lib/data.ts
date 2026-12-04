@@ -2,7 +2,7 @@ import "server-only";
 import { prisma } from "@/lib/prisma";
 import { cached, CACHE_TTL_MS } from "@/lib/cache";
 import { decadeOf } from "@/lib/utils";
-import { getArchiveHistoryDate, SOURCED_ANIME_HISTORY, type AnimeHistoryStory } from "@/lib/anime-history";
+import { getArchiveHistoryDate, getCalendarHistoryStory, SOURCED_ANIME_HISTORY, type AnimeHistoryStory } from "@/lib/anime-history";
 import type { Prisma } from "@/generated/prisma/client";
 import type {
   ArchiveStatsDto,
@@ -668,8 +668,9 @@ export async function getOnThisDay(now = new Date()) {
   const date = today.toISOString().slice(0, 10);
   const limit = 12;
 
-  const archiveStories = SOURCED_ANIME_HISTORY.filter((story) => story.date < `${year}-01-01`);
-  const anniversaries = archiveStories.filter((story) => story.date.slice(5) === date.slice(5));
+  const anniversaries = SOURCED_ANIME_HISTORY.filter(
+    (story) => story.date < `${year}-01-01` && story.date.slice(5) === date.slice(5)
+  );
   const [events, releases] = await Promise.all([
     cached(`event:anniversaries:${date}`, CACHE_TTL_MS, () =>
       prisma.historicalEvent.findMany({
@@ -724,32 +725,14 @@ export async function getOnThisDay(now = new Date()) {
       href,
     });
   }
-  if (stories.size > 0) {
-    return {
-      today,
-      isSpotlight: false,
-      stories: [...stories.values()].sort((a, b) => a.date.localeCompare(b.date)).slice(0, limit),
-    };
+  if (stories.size === 0) {
+    const calendarStory = getCalendarHistoryStory(date);
+    if (calendarStory) stories.set(calendarStory.id, calendarStory);
   }
 
-  const spotlightEvents = await cached(`event:daily-spotlights:${year}`, CACHE_TTL_MS, () =>
-    prisma.historicalEvent.findMany({
-      where: { year: { lt: year }, month: { not: null }, day: { not: null }, description: { not: null } },
-      orderBy: [{ year: "asc" }, { slug: "asc" }],
-      select: historyEventSelect,
-    })
-  );
-  const spotlights = new Map(archiveStories.map((story) => [story.id, story]));
-  for (const event of spotlightEvents) {
-    const story = historyEventToStory(event);
-    if (story?.description?.trim() && !spotlights.has(story.id)) spotlights.set(story.id, story);
-  }
-  const pool = [...spotlights.values()];
-  const dayNumber = Math.floor(today.getTime() / 86_400_000);
   return {
     today,
-    isSpotlight: true,
-    stories: pool.length ? [pool[((dayNumber % pool.length) + pool.length) % pool.length]] : [],
+    stories: [...stories.values()].sort((a, b) => a.date.localeCompare(b.date)).slice(0, limit),
   };
 }
 
@@ -913,8 +896,12 @@ export async function getHomepageData() {
     const [stats, latest, landmark] = await Promise.all([
       getStats(),
       prisma.anime.findMany({
-        orderBy: { createdAt: "desc" },
-        take: 8,
+        orderBy: [
+          { createdAt: "desc" },
+          { releaseDate: { sort: "desc", nulls: "last" } },
+          { slug: "asc" },
+        ],
+        take: 12,
         select: {
           slug: true,
           title: true,

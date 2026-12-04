@@ -54,12 +54,8 @@ function toCard(
   };
 }
 
-const historyDayFormatter = new Intl.DateTimeFormat("en-US", {
-  month: "long", day: "numeric", timeZone: "UTC",
-});
-
-const storyDateFormatter = new Intl.DateTimeFormat("en-US", {
-  month: "long", day: "numeric", year: "numeric", timeZone: "UTC",
+const historyDateFormatter = new Intl.DateTimeFormat("en-GB", {
+  day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC",
 });
 
 export default async function HomePage() {
@@ -121,8 +117,7 @@ export default async function HomePage() {
               On this day in anime history
             </h2>
             <p className="mt-2 text-sm text-muted">
-              <time dateTime={history.today.toISOString().slice(0, 10)}>{historyDayFormatter.format(history.today)}</time>
-              {history.isSpotlight ? " · Daily archive spotlight" : ""}
+              <time dateTime={history.today.toISOString().slice(0, 10)}>{historyDateFormatter.format(history.today)}</time>
             </p>
           </div>
 
@@ -133,7 +128,7 @@ export default async function HomePage() {
               return (
                 <li key={story.id} className="surface-card p-5">
                   <p className="flex flex-wrap gap-x-2 gap-y-1 text-xs font-semibold text-crimson-300">
-                    <time dateTime={story.date}>{storyDateFormatter.format(new Date(story.date))}</time>
+                    <time dateTime={story.date}>{historyDateFormatter.format(new Date(story.date))}</time>
                     <span aria-hidden="true">·</span>
                     <span>{EVENT_KIND_LABELS[story.kind]}</span>
                   </p>

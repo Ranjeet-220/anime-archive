@@ -96,7 +96,6 @@ describe("src/lib/data.ts", () => {
       const history = await getOnThisDay(new Date("2026-11-23T19:00:00Z"));
 
       expect(history.today.toISOString()).toBe("2026-11-24T00:00:00.000Z");
-      expect(history.isSpotlight).toBe(false);
       expect(history.stories).toEqual([
         expect.objectContaining({
           date: "2023-11-24",
@@ -117,22 +116,33 @@ describe("src/lib/data.ts", () => {
 
       const history = await getOnThisDay(new Date("2026-05-02T12:00:00Z"));
 
-      expect(history.isSpotlight).toBe(false);
       expect(history.stories.map((story) => story.id)).toEqual(["studio-founded", "film-premiere", "release:other"]);
       expect(history.stories[2]).toMatchObject({ href: "/anime/other", description: "Archive context" });
     });
 
-    it("rotates a sourced spotlight across consecutive dates with no matches", async () => {
+    it("shows a sourced anniversary for each calendar day when the catalog has no matches", async () => {
       mockPrisma.historicalEvent.findMany.mockResolvedValue([]);
       mockPrisma.$queryRaw.mockResolvedValue([]);
 
-      const first = await getOnThisDay(new Date("2026-02-02T12:00:00Z"));
-      const second = await getOnThisDay(new Date("2026-02-03T12:00:00Z"));
+      for (let day = 1; day <= 366; day++) {
+        const now = new Date(Date.UTC(2028, 0, day, 12));
+        const history = await getOnThisDay(now);
+        expect(history.stories).toHaveLength(1);
+        expect(history.stories[0].date.slice(5)).toBe(now.toISOString().slice(5, 10));
+        expect(history.stories[0].source?.href).toMatch(/^https:\/\//);
+      }
+    });
 
-      expect(first.isSpotlight).toBe(true);
-      expect(second.isSpotlight).toBe(true);
-      expect(first.stories[0].source).toBeDefined();
-      expect(second.stories[0].id).not.toBe(first.stories[0].id);
+    it("shows the December 4 release on the archive's December 4 date", async () => {
+      mockPrisma.historicalEvent.findMany.mockResolvedValue([]);
+      mockPrisma.$queryRaw.mockResolvedValue([]);
+
+      const history = await getOnThisDay(new Date("2026-12-03T19:00:00Z"));
+
+      expect(history.today.toISOString()).toBe("2026-12-04T00:00:00.000Z");
+      expect(history.stories).toEqual([
+        expect.objectContaining({ date: "2010-12-04", title: "Bleach the Movie: Hell Verse" }),
+      ]);
     });
   });
 
