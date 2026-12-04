@@ -111,7 +111,7 @@ export async function getAnimeList(params: AnimeListParams = {}) {
     const safePage = Math.min(page, pages);
     const items = await prisma.anime.findMany({
       where: where as never,
-      orderBy,
+      orderBy: [...orderBy, { slug: "asc" }],
       skip: (safePage - 1) * perPage,
       take: perPage,
       select: {
@@ -165,6 +165,13 @@ type AnimeRecommendation = Prisma.AnimeGetPayload<{ select: typeof relatedAnimeS
   sharedGenres: string[];
   sharedStudio: string | null;
 };
+
+export async function getUserAnimeRating(userId: string, animeId: string) {
+  return prisma.rating.findUnique({
+    where: { userId_animeId: { userId, animeId } },
+    select: { score: true },
+  });
+}
 
 export async function getAnimeRecommendations(animeId: string) {
   return cached(`anime:recommendations:${animeId}`, CACHE_TTL_MS, () =>

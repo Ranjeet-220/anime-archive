@@ -4,6 +4,7 @@ import { BarChart3, Info } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { CoverArt } from "@/components/ui/anime-card";
+import { IMDbRatingBadge } from "@/components/ui/imdb-rating-badge";
 import { FORMAT_LABELS } from "@/lib/format";
 import { getRankings } from "@/lib/data";
 
@@ -110,6 +111,7 @@ export default async function RankingsPage() {
                           .filter(Boolean)
                           .join(" · ")}
                       </span>
+                      <IMDbRatingBadge slug={item.anime.slug} className="mt-1.5" />
                       {item.note ? (
                         <span className="mt-1 block text-xs leading-snug text-muted">
                           {item.note}

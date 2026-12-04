@@ -2,11 +2,14 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronRight, Bookmark, Plus, Play } from "lucide-react";
+import { ArrowUpRight, ChevronRight, Bookmark, Play, Plus, Star } from "lucide-react";
 import { AnimeCard } from "@/components/ui/anime-card";
 import { HistoryTimeline } from "@/components/anime/history-timeline";
 import { DetailTabs } from "@/components/anime/detail-tabs";
-import { getAnimeBySlug, getAnimeRecommendations, getAnimeSources } from "@/lib/data";
+import { RatingForm } from "@/components/anime/rating-form";
+import { getSessionUser } from "@/lib/auth";
+import { getIMDbRating, imdbSnapshotDate } from "@/lib/anime-imdb";
+import { getAnimeBySlug, getAnimeRecommendations, getAnimeSources, getUserAnimeRating } from "@/lib/data";
 import { FORMAT_LABELS, STATUS_LABELS } from "@/lib/format";
 import { formatDate, isValidUrl, truncate } from "@/lib/utils";
 import type { HistoryTimelineStep } from "@/lib/types";
@@ -29,10 +32,14 @@ export async function generateMetadata({
 
 export default async function AnimeDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const anime = await getAnimeBySlug(slug);
+  const [anime, user] = await Promise.all([getAnimeBySlug(slug), getSessionUser()]);
   if (!anime) notFound();
 
-  const references = (await getAnimeSources(anime.id)).filter(
+  const [sources, userRating] = await Promise.all([
+    getAnimeSources(anime.id),
+    user ? getUserAnimeRating(user.id, anime.id) : null,
+  ]);
+  const references = sources.filter(
     (source) => source.verificationStatus === "VERIFIED" && isValidUrl(source.sourceUrl)
   );
   const timeline = Array.isArray(anime.historyTimeline)
@@ -54,6 +61,11 @@ export default async function AnimeDetailPage({ params }: { params: Promise<{ sl
   const durationText = anime.duration ? `${anime.duration}m` : anime.episodeCount ? `${anime.episodeCount} eps` : "";
   const formatText = FORMAT_LABELS[anime.format] ?? anime.format;
   const metaLine = [anime.year, formatText, durationText].filter(Boolean).join(" • ");
+  const imdb = getIMDbRating(anime.slug);
+  const imdbUrl = imdb
+    ? `https://www.imdb.com/title/${imdb.id}/ratings/`
+    : `https://www.imdb.com/find/?q=${encodeURIComponent(anime.title)}&s=tt`;
+  const ratingLogin = `/login?next=${encodeURIComponent(`/anime/${anime.slug}#section-reception`)}`;
 
   return (
     <div className="min-h-screen bg-[#050607] pb-24 text-paper">
@@ -112,8 +124,14 @@ export default async function AnimeDetailPage({ params }: { params: Promise<{ sl
             ) : null}
 
             {/* Metadata Line */}
-            <div className="mt-4 flex items-center gap-2 text-sm text-[#9A9A9A] font-medium">
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#9A9A9A] font-medium">
               <span>{metaLine}</span>
+              <a href="#section-reception" className="inline-flex items-center gap-1.5 text-amber-300 hover:underline">
+                <Star size={14} className="fill-current" aria-hidden="true" />
+                {imdb?.score === undefined
+                  ? "IMDb · Rating unavailable"
+                  : `IMDb · ${imdb.score.toFixed(1)} / 10${imdb.seriesOverall ? " (series)" : ""}`}
+              </a>
             </div>
 
             {/* Studio Link */}
@@ -292,11 +310,51 @@ export default async function AnimeDetailPage({ params }: { params: Promise<{ sl
               <h2 className="font-display text-xs font-bold uppercase tracking-[0.2em] text-[#666A70] mb-4">
                 RATINGS
               </h2>
-              <p className="font-display text-lg text-paper">
-                {anime.ratingCount > 0
-                  ? `${anime.averageRating.toFixed(1)} / 10 · ${anime.ratingCount.toLocaleString("en-US")} archive ${anime.ratingCount === 1 ? "vote" : "votes"}`
-                  : "No archive ratings yet."}
-              </p>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <p className="text-xs font-medium text-muted">Archive rating</p>
+                  {anime.ratingCount > 0 ? (
+                    <>
+                      <p className="mt-1 font-display text-lg font-semibold text-paper">{anime.averageRating.toFixed(1)} / 10</p>
+                      <p className="text-xs text-muted">{anime.ratingCount.toLocaleString("en-IN")} {anime.ratingCount === 1 ? "vote" : "votes"}</p>
+                    </>
+                  ) : (
+                    <p className="mt-2 text-sm text-muted">No ratings yet</p>
+                  )}
+                </div>
+                <div className="border-l border-line pl-3">
+                  <p className="text-xs font-medium text-muted">IMDb rating</p>
+                  {imdb?.score !== undefined && (
+                    <>
+                      <a href={imdbUrl} className="mt-1 inline-flex items-center gap-1.5 font-display text-lg font-semibold text-paper hover:text-amber-300">
+                        <Star size={16} className="fill-amber-300 text-amber-300" aria-hidden="true" />
+                        {imdb.score.toFixed(1)} / 10
+                      </a>
+                      <p className="text-xs text-muted">
+                        {imdb.seriesOverall && "Series overall · "}
+                        {imdb.votes && `${imdb.votes.toLocaleString("en-IN")} votes · `}
+                        Snapshot {imdbSnapshotDate}
+                      </p>
+                    </>
+                  )}
+                  {imdb?.score === undefined && (
+                    <>
+                      <p className="mt-1 text-sm text-muted">{imdb ? "No published score yet" : "Rating unavailable"}</p>
+                      <a href={imdbUrl} className="mt-1 inline-flex items-center gap-1 text-sm text-holo-400 hover:underline">
+                        {imdb ? "View on IMDb" : "Search IMDb"}
+                        <ArrowUpRight size={13} aria-hidden="true" />
+                      </a>
+                    </>
+                  )}
+                </div>
+              </div>
+              {user ? (
+                <RatingForm key={anime.id} animeId={anime.id} initialScore={userRating?.score ?? null} loginHref={ratingLogin} />
+              ) : (
+                <Link href={ratingLogin} className="mt-4 flex min-h-11 items-center border-t border-line pt-3 text-sm font-semibold text-holo-400 hover:underline">
+                  Sign in to rate
+                </Link>
+              )}
             </section>
 
             {references.length > 0 && (
