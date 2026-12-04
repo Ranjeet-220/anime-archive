@@ -9,6 +9,7 @@ export interface MuseumAnimeDto {
   studio?: string | null;
   director?: string | null;
   synopsis?: string | null;
+  coverUrl?: string | null;
 }
 
 export interface EraDto {
@@ -58,6 +59,7 @@ export interface SearchResultDto {
   subtitle?: string | null;
   year?: number | null;
   format?: string | null;
+  coverUrl?: string | null;
 }
 
 export interface ArchiveStatsDto {

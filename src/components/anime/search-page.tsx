@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { Loader, Search as SearchIcon, X } from "lucide-react";
 import { EmptyState } from "@/components/ui/empty-state";
+import { AnimeTitleInput, useArchiveSearch } from "@/components/anime/title-search";
 import type { SearchResultDto } from "@/lib/types";
 
 const GROUP_LABELS: Record<SearchResultDto["type"], string> = {
@@ -41,49 +42,8 @@ function resultHref(r: SearchResultDto): string {
 
 export function SearchPage({ globalSearchEnabled }: { globalSearchEnabled: boolean }) {
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState<SearchResultDto[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const reqId = useRef(0);
-
+  const { results, loading, error } = useArchiveSearch(query);
   const q = query.trim();
-
-  function handleQueryChange(value: string) {
-    setQuery(value);
-    if (value.trim().length < 2) {
-      reqId.current++;
-      setResults([]);
-      setLoading(false);
-      setError(null);
-    }
-  }
-
-  useEffect(() => {
-    if (q.length < 2) return;
-    const id = ++reqId.current;
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(async () => {
-      setLoading(true);
-      setError(null);
-      try {
-        const res = await fetch(`/api/search?q=${encodeURIComponent(q)}`);
-        if (!res.ok) throw new Error("Search failed");
-        const data = (await res.json()) as { results?: SearchResultDto[] };
-        if (reqId.current === id) setResults(data.results ?? []);
-      } catch {
-        if (reqId.current === id) {
-          setError("Search failed. Please try again.");
-          setResults([]);
-        }
-      } finally {
-        if (reqId.current === id) setLoading(false);
-      }
-    }, 300);
-    return () => {
-      if (timer.current) clearTimeout(timer.current);
-    };
-  }, [q]);
 
   const groups = GROUP_ORDER.map((type) => ({ type, items: results.filter((r) => r.type === type) })).filter(
     (g) => g.items.length > 0
@@ -95,25 +55,25 @@ export function SearchPage({ globalSearchEnabled }: { globalSearchEnabled: boole
       <p className="mt-2 text-sm text-muted">Anime, characters, studios, creators, and historical events — all in one search.</p>
 
       <div className="relative mt-6">
+        <AnimeTitleInput
+          autoFocus
+          value={query}
+          onChange={setQuery}
+          results={results}
+          placeholder="Search titles, names, studios…"
+          label="Search the archive"
+          className="h-12 w-full rounded-lg border border-line bg-charcoal pl-10 pr-12 text-base text-paper placeholder:text-faint focus:border-holo-500/60 focus:outline-none focus:ring-1 focus:ring-holo-500/40 transition-colors [&::-webkit-search-cancel-button]:appearance-none"
+        />
         <SearchIcon
           className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-faint"
           aria-hidden
-        />
-        <input
-          autoFocus
-          type="search"
-          value={query}
-          onChange={(e) => handleQueryChange(e.target.value)}
-          placeholder="Search titles, names, studios…"
-          aria-label="Search the archive"
-          className="h-12 w-full rounded-lg border border-line bg-charcoal pl-10 pr-10 text-base text-paper placeholder:text-faint focus:border-holo-500/60 focus:outline-none focus:ring-1 focus:ring-holo-500/40 transition-colors"
         />
         {q.length > 0 ? (
           <button
             type="button"
             onClick={() => setQuery("")}
             aria-label="Clear search"
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-faint transition-colors hover:text-paper"
+            className="absolute right-1.5 top-1/2 inline-flex size-9 -translate-y-1/2 items-center justify-center rounded-md text-faint transition-colors hover:text-paper"
           >
             <X className="h-4 w-4" />
           </button>

@@ -1,10 +1,11 @@
 "use client";
 
-import { useTransition } from "react";
+import { useId, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ChevronDown, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { AnimeTitleInput, useArchiveSearch } from "@/components/anime/title-search";
 import { cn } from "@/lib/utils";
 
 export interface FilterBarValues {
@@ -59,6 +60,28 @@ function FilterSelect({ name, label, value, options, all }: {
   );
 }
 
+function AnimeFilterSearch({ initialQuery }: { initialQuery: string }) {
+  const id = useId();
+  const [query, setQuery] = useState(initialQuery);
+  const { results } = useArchiveSearch(query);
+
+  return (
+    <div className="min-w-0">
+      <label htmlFor={id} className="mb-2 block text-sm text-muted">Search anime</label>
+      <AnimeTitleInput
+        id={id}
+        label="Search anime"
+        name="q"
+        value={query}
+        onChange={setQuery}
+        results={results}
+        placeholder="Title or Japanese title"
+        className="h-11 w-full rounded border border-line-2 bg-charcoal px-3 text-base text-paper placeholder:text-faint"
+      />
+    </div>
+  );
+}
+
 export function FilterBar({ initial, genres, studios, eras, className }: {
   initial: FilterBarValues;
   genres: FilterOption[];
@@ -100,10 +123,7 @@ export function FilterBar({ initial, genres, studios, eras, className }: {
         navigate(params);
       }} className="rounded-lg border border-line bg-charcoal/40 p-4 sm:p-5">
         <div className="grid items-end gap-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_1fr_1fr_auto]">
-          <label className="block text-sm text-muted">
-            Search anime
-            <input name="q" defaultValue={initial.q} placeholder="Title or Japanese title" type="search" className="mt-2 h-11 w-full rounded border border-line-2 bg-charcoal px-3 text-base text-paper placeholder:text-faint" />
-          </label>
+          <AnimeFilterSearch initialQuery={initial.q ?? ""} />
           <FilterSelect name="genre" label="Genre" value={initial.genre} options={genres} all="All genres" />
           <FilterSelect name="sort" label="Sort by" value={initial.sort ?? "rating"} options={SORTS} />
           <Button type="submit" disabled={pending} className="h-11"><Search className="h-4 w-4" aria-hidden />{pending ? "Searching…" : "Search"}</Button>

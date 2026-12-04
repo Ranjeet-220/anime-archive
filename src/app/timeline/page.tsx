@@ -20,11 +20,14 @@ export default async function TimelinePage() {
 
   const studioSlugs = Object.fromEntries(studios.map((s) => [s.name, s.slug]));
   const creatorSlugs = Object.fromEntries(people.map((p) => [p.name, p.slug]));
+  const coversBySlug = Object.fromEntries(
+    eras.flatMap((era) => (era.anime ?? []).map((anime) => [anime.slug, anime.coverUrl ?? null] as const))
+  );
 
   return (
     <div className="mx-auto max-w-[1720px] w-full px-4 pt-8 pb-24 sm:px-8 lg:px-12 bg-ink flex flex-col gap-16">
       {/* 1. Cinematic Timeline Experience matching reference */}
-      <TimelineCinematic />
+      <TimelineCinematic coversBySlug={coversBySlug} />
 
       {/* 2. Side-by-side World History & Industry Comparison */}
       <section className="pt-8 border-t border-[#25282C]">

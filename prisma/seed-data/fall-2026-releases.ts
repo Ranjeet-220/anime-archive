@@ -34,7 +34,7 @@ const releases: Release[] = [
     date: "2026-10-02",
     format: "TV",
     status: "AIRING",
-    studio: "toho-animation-studio",
+    studio: "olm",
     genres: ["historical", "mystery", "drama"],
     synopsis: "A clue in her breakfast draws Maomao into a new investigation. As Jinshi takes on greater imperial responsibilities, their search reaches beyond the palace and toward a neighboring country.",
     sourceMaterial: "Light novel by Natsu Hyuuga",

@@ -37,7 +37,7 @@ describe("GET /api/search", () => {
     expect(res2.status).toBe(400);
   });
 
-  it("returns searchAll results and handles pg_trgm gracefully when pg_trgm fails", async () => {
+  it("keeps the matching anime and its cover without appending fuzzy titles", async () => {
     mockSearchAll.mockResolvedValue([
       {
         type: "anime",
@@ -45,11 +45,9 @@ describe("GET /api/search", () => {
         title: "Akira",
         year: 1988,
         format: "MOVIE",
+        coverUrl: "/anime-cards/akira.webp",
       },
     ]);
-
-    // Simulate pg_trgm throwing (e.g. extension not installed)
-    mockPrisma.$queryRaw.mockRejectedValue(new Error('function similarity does not exist'));
 
     const req = new NextRequest("http://localhost:3000/api/search?q=akira");
     const res = await GET(req);
@@ -58,6 +56,18 @@ describe("GET /api/search", () => {
     const body = await res.json();
     expect(body.results).toHaveLength(1);
     expect(body.results[0].slug).toBe("akira");
+    expect(body.results[0].coverUrl).toBe("/anime-cards/akira.webp");
+    expect(mockPrisma.$queryRaw).not.toHaveBeenCalled();
+  });
+
+  it("returns an empty list when fuzzy search is unavailable", async () => {
+    mockSearchAll.mockResolvedValue([]);
+    mockPrisma.$queryRaw.mockRejectedValue(new Error("function similarity does not exist"));
+
+    const res = await GET(new NextRequest("http://localhost:3000/api/search?q=akria"));
+
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ results: [] });
   });
 
   it("merges pg_trgm fuzzy matches into results when available", async () => {

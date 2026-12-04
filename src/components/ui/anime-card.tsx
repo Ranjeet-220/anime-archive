@@ -7,6 +7,7 @@ import { FORMAT_LABELS } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { AnimePoster } from "@/components/ui/anime-poster";
 import { BookmarkButton } from "@/components/ui/bookmark-button";
+import { IMDbRatingBadge } from "@/components/ui/imdb-rating-badge";
 
 export interface AnimeCardData {
   slug: string;
@@ -92,18 +93,10 @@ export function AnimeCard({ data }: { data: AnimeCardData }) {
           <div className="absolute inset-0 bg-gradient-to-t from-[#111316] via-transparent to-black/25 opacity-80 group-hover:opacity-60 transition-opacity" />
         </Link>
 
-        {/* Rating Score Badge on Poster */}
-        {hasRating && (
-          <div className="absolute top-2.5 left-2.5 z-10">
-            <span className="inline-flex items-center gap-1 rounded-md bg-black/75 px-2 py-0.5 text-xs font-semibold text-amber-400 border border-amber-500/30 backdrop-blur-md shadow-sm">
-              <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-              <span>{data.averageRating?.toFixed(1)}</span>
-            </span>
-          </div>
-        )}
+        <IMDbRatingBadge slug={data.slug} className="pointer-events-none absolute left-1 top-2.5 z-10 min-[360px]:left-2.5" />
 
         {/* Bookmark Action */}
-        <div className="absolute top-2.5 right-2.5 z-10">
+        <div className="absolute top-2.5 right-1 z-10 min-[360px]:right-2.5">
           <BookmarkButton slug={data.slug} className="h-11 w-11 rounded bg-black/60 backdrop-blur-md border border-white/10 hover:border-crimson-500 hover:text-crimson-400" />
         </div>
       </div>
@@ -117,8 +110,15 @@ export function AnimeCard({ data }: { data: AnimeCardData }) {
             </h3>
           </Link>
 
-          <p className="mt-2 text-sm text-muted">{metaText}</p>
-
+          <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
+            <p className="text-sm text-muted">{metaText}</p>
+            {hasRating && (
+              <span className="inline-flex items-center gap-1 text-xs text-muted">
+                <Star size={12} aria-hidden="true" />
+                Archive {data.averageRating?.toFixed(1)}
+              </span>
+            )}
+          </div>
         </div>
       </div>
     </article>

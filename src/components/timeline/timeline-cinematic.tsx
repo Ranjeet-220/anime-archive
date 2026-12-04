@@ -15,6 +15,7 @@ import {
   Bookmark,
 } from "lucide-react";
 import { CoverArt } from "@/components/ui/anime-card";
+import { IMDbRatingBadge } from "@/components/ui/imdb-rating-badge";
 import { cn } from "@/lib/utils";
 
 export interface EraItem {
@@ -41,6 +42,7 @@ export interface EraItem {
     year: number;
     format: string;
     coverUrl?: string | null;
+    href?: string;
   }>;
 }
 
@@ -63,9 +65,9 @@ const DECADES_DATA: EraItem[] = [
       majorEvents: 12,
     },
     anime: [
-      { slug: "namakura-gatana", title: "Namakura Gatana", japaneseTitle: "なまくら刀", year: 1917, format: "MOVIE", coverUrl: "/anime/namakura-gatana.webp" },
-      { slug: "urashima-taro", title: "Urashima Taro", japaneseTitle: "浦島太郎", year: 1918, format: "MOVIE", coverUrl: "/anime/astro-boy.webp" },
-      { slug: "the-dull-sword", title: "The Dull Sword", japaneseTitle: "塙凹内名刀之巻", year: 1917, format: "MOVIE", coverUrl: "/anime/namakura-gatana.webp" },
+      { slug: "namakura-gatana", title: "Namakura Gatana", japaneseTitle: "なまくら刀", year: 1917, format: "MOVIE" },
+      { slug: "urashima-taro", title: "Urashima Taro", japaneseTitle: "浦島太郎", year: 1918, format: "MOVIE", coverUrl: "/anime-cards/urashima-taro.webp", href: "https://animation.filmarchives.jp/en/works/view/72126" },
+      { slug: "namakura-gatana", title: "The Dull Sword", japaneseTitle: "塙凹内名刀之巻", year: 1917, format: "MOVIE" },
     ],
   },
   {
@@ -86,9 +88,9 @@ const DECADES_DATA: EraItem[] = [
       majorEvents: 14,
     },
     anime: [
-      { slug: "astro-boy", title: "Astro Boy", japaneseTitle: "鉄腕アトム", year: 1963, format: "TV", coverUrl: "/anime/astro-boy.webp" },
-      { slug: "speed-racer", title: "Speed Racer", japaneseTitle: "マッハGoGoGo", year: 1967, format: "TV", coverUrl: "/anime/astro-boy.webp" },
-      { slug: "dororo", title: "Dororo", japaneseTitle: "どろろ", year: 1969, format: "TV", coverUrl: "/anime/astro-boy.webp" },
+      { slug: "astro-boy", title: "Astro Boy", japaneseTitle: "鉄腕アトム", year: 1963, format: "TV" },
+      { slug: "speed-racer", title: "Speed Racer", japaneseTitle: "マッハGoGoGo", year: 1967, format: "TV" },
+      { slug: "dororo", title: "Dororo", japaneseTitle: "どろろ", year: 1969, format: "TV", coverUrl: "/anime-cards/dororo.webp", href: "https://www.imdb.com/title/tt1985378/" },
     ],
   },
   {
@@ -109,9 +111,9 @@ const DECADES_DATA: EraItem[] = [
       majorEvents: 18,
     },
     anime: [
-      { slug: "mobile-suit-gundam", title: "Mobile Suit Gundam", japaneseTitle: "機動戦士ガンダム", year: 1979, format: "TV", coverUrl: "/anime/mobile-suit-gundam.webp" },
-      { slug: "lupin-iii", title: "Lupin III: Part II", japaneseTitle: "ルパン三世", year: 1977, format: "TV", coverUrl: "/anime/cowboy-bebop.webp" },
-      { slug: "space-battleship-yamato", title: "Space Battleship Yamato", japaneseTitle: "宇宙戦艦ヤマト", year: 1974, format: "TV", coverUrl: "/anime/mobile-suit-gundam.webp" },
+      { slug: "mobile-suit-gundam", title: "Mobile Suit Gundam", japaneseTitle: "機動戦士ガンダム", year: 1979, format: "TV" },
+      { slug: "lupin-iii", title: "Lupin III: Part II", japaneseTitle: "ルパン三世", year: 1977, format: "TV", coverUrl: "/anime-cards/lupin-iii.webp", href: "https://www.imdb.com/title/tt0159192/" },
+      { slug: "space-battleship-yamato", title: "Space Battleship Yamato", japaneseTitle: "宇宙戦艦ヤマト", year: 1974, format: "TV" },
     ],
   },
   {
@@ -132,12 +134,12 @@ const DECADES_DATA: EraItem[] = [
       majorEvents: 15,
     },
     anime: [
-      { slug: "akira", title: "Akira", japaneseTitle: "アキラ", year: 1988, format: "Movie", coverUrl: "/images/akira-hero.jpg" },
-      { slug: "mobile-suit-gundam", title: "Mobile Suit Gundam", japaneseTitle: "機動戦士ガンダム", year: 1979, format: "TV Series", coverUrl: "/anime/mobile-suit-gundam.webp" },
-      { slug: "dragon-ball-z", title: "Dragon Ball", japaneseTitle: "ドラゴンボール", year: 1986, format: "TV Series", coverUrl: "/anime/dragon-ball-z.webp" },
-      { slug: "city-hunter", title: "City Hunter", japaneseTitle: "シティーハンター", year: 1987, format: "TV Series", coverUrl: "/anime/cowboy-bebop.webp" },
-      { slug: "fist-of-the-north-star", title: "Fist of the North Star", japaneseTitle: "北斗の拳", year: 1984, format: "TV Series", coverUrl: "/anime/berserk-1997.webp" },
-      { slug: "grave-of-the-fireflies", title: "Grave of the Fireflies", japaneseTitle: "火垂るの墓", year: 1988, format: "Movie", coverUrl: "/anime/grave-of-the-fireflies.webp" },
+      { slug: "akira", title: "Akira", japaneseTitle: "アキラ", year: 1988, format: "Movie" },
+      { slug: "mobile-suit-gundam", title: "Mobile Suit Gundam", japaneseTitle: "機動戦士ガンダム", year: 1979, format: "TV Series" },
+      { slug: "dragon-ball", title: "Dragon Ball", japaneseTitle: "ドラゴンボール", year: 1986, format: "TV Series" },
+      { slug: "city-hunter", title: "City Hunter", japaneseTitle: "シティーハンター", year: 1987, format: "TV Series", coverUrl: "/anime-cards/city-hunter.webp", href: "https://www.imdb.com/title/tt0159208/" },
+      { slug: "fist-of-the-north-star", title: "Fist of the North Star", japaneseTitle: "北斗の拳", year: 1984, format: "TV Series", coverUrl: "/anime-cards/fist-of-the-north-star.webp", href: "https://www.imdb.com/title/tt0091211/" },
+      { slug: "grave-of-the-fireflies", title: "Grave of the Fireflies", japaneseTitle: "火垂るの墓", year: 1988, format: "Movie" },
     ],
   },
   {
@@ -158,11 +160,11 @@ const DECADES_DATA: EraItem[] = [
       majorEvents: 22,
     },
     anime: [
-      { slug: "neon-genesis-evangelion", title: "Neon Genesis Evangelion", japaneseTitle: "新世紀エヴァンゲリオン", year: 1995, format: "TV", coverUrl: "/anime/neon-genesis-evangelion.webp" },
-      { slug: "cowboy-bebop", title: "Cowboy Bebop", japaneseTitle: "カウボーイビバップ", year: 1998, format: "TV", coverUrl: "/anime/cowboy-bebop.webp" },
-      { slug: "ghost-in-the-shell", title: "Ghost in the Shell", japaneseTitle: "攻殻機動隊", year: 1995, format: "Movie", coverUrl: "/anime/ghost-in-the-shell.webp" },
-      { slug: "princess-mononoke", title: "Princess Mononoke", japaneseTitle: "もののけ姫", year: 1997, format: "Movie", coverUrl: "/anime/princess-mononoke.webp" },
-      { slug: "one-piece", title: "One Piece", japaneseTitle: "ONE PIECE", year: 1999, format: "TV", coverUrl: "/anime/one-piece.webp" },
+      { slug: "neon-genesis-evangelion", title: "Neon Genesis Evangelion", japaneseTitle: "新世紀エヴァンゲリオン", year: 1995, format: "TV" },
+      { slug: "cowboy-bebop", title: "Cowboy Bebop", japaneseTitle: "カウボーイビバップ", year: 1998, format: "TV" },
+      { slug: "ghost-in-the-shell", title: "Ghost in the Shell", japaneseTitle: "攻殻機動隊", year: 1995, format: "Movie" },
+      { slug: "princess-mononoke", title: "Princess Mononoke", japaneseTitle: "もののけ姫", year: 1997, format: "Movie" },
+      { slug: "one-piece", title: "One Piece", japaneseTitle: "ONE PIECE", year: 1999, format: "TV" },
     ],
   },
   {
@@ -183,10 +185,10 @@ const DECADES_DATA: EraItem[] = [
       majorEvents: 28,
     },
     anime: [
-      { slug: "death-note", title: "Death Note", japaneseTitle: "デスノート", year: 2006, format: "TV", coverUrl: "/anime/death-note.webp" },
-      { slug: "fullmetal-alchemist-brotherhood", title: "Fullmetal Alchemist: Brotherhood", japaneseTitle: "鋼の錬金術師", year: 2009, format: "TV", coverUrl: "/anime/fullmetal-alchemist-brotherhood.webp" },
-      { slug: "spirited-away", title: "Spirited Away", japaneseTitle: "千と千尋の神隠し", year: 2001, format: "Movie", coverUrl: "/anime/spirited-away.webp" },
-      { slug: "code-geass", title: "Code Geass", japaneseTitle: "コードギアス", year: 2006, format: "TV", coverUrl: "/anime/code-geass.webp" },
+      { slug: "death-note", title: "Death Note", japaneseTitle: "デスノート", year: 2006, format: "TV" },
+      { slug: "fullmetal-alchemist-brotherhood", title: "Fullmetal Alchemist: Brotherhood", japaneseTitle: "鋼の錬金術師", year: 2009, format: "TV" },
+      { slug: "spirited-away", title: "Spirited Away", japaneseTitle: "千と千尋の神隠し", year: 2001, format: "Movie" },
+      { slug: "code-geass", title: "Code Geass", japaneseTitle: "コードギアス", year: 2006, format: "TV" },
     ],
   },
   {
@@ -207,10 +209,10 @@ const DECADES_DATA: EraItem[] = [
       majorEvents: 35,
     },
     anime: [
-      { slug: "attack-on-titan", title: "Attack on Titan", japaneseTitle: "進撃の巨人", year: 2013, format: "TV", coverUrl: "/anime/attack-on-titan.webp" },
-      { slug: "demon-slayer", title: "Demon Slayer: Kimetsu no Yaiba", japaneseTitle: "鬼滅の刃", year: 2019, format: "TV", coverUrl: "/anime/demon-slayer.webp" },
-      { slug: "your-name", title: "Your Name.", japaneseTitle: "君の名は。", year: 2016, format: "Movie", coverUrl: "/anime/your-name.webp" },
-      { slug: "hunter-x-hunter-2011", title: "Hunter x Hunter (2011)", japaneseTitle: "ハンター×ハンター", year: 2011, format: "TV", coverUrl: "/anime/hunter-x-hunter-2011.webp" },
+      { slug: "attack-on-titan", title: "Attack on Titan", japaneseTitle: "進撃の巨人", year: 2013, format: "TV" },
+      { slug: "demon-slayer", title: "Demon Slayer: Kimetsu no Yaiba", japaneseTitle: "鬼滅の刃", year: 2019, format: "TV" },
+      { slug: "your-name", title: "Your Name.", japaneseTitle: "君の名は。", year: 2016, format: "Movie" },
+      { slug: "hunter-x-hunter", title: "Hunter x Hunter (2011)", japaneseTitle: "ハンター×ハンター", year: 2011, format: "TV" },
     ],
   },
   {
@@ -231,10 +233,10 @@ const DECADES_DATA: EraItem[] = [
       majorEvents: 20,
     },
     anime: [
-      { slug: "jujutsu-kaisen", title: "Jujutsu Kaisen", japaneseTitle: "呪術廻戦", year: 2020, format: "TV", coverUrl: "/anime/jujutsu-kaisen.webp" },
-      { slug: "chainsaw-man", title: "Chainsaw Man", japaneseTitle: "チェンソーマン", year: 2022, format: "TV", coverUrl: "/anime/chainsaw-man.webp" },
-      { slug: "frieren-beyond-journeys-end", title: "Frieren: Beyond Journey's End", japaneseTitle: "葬送のフリーレン", year: 2023, format: "TV", coverUrl: "/anime/frieren-beyond-journeys-end.webp" },
-      { slug: "solo-leveling", title: "Solo Leveling", japaneseTitle: "俺だけレベルアップな件", year: 2024, format: "TV", coverUrl: "/anime/solo-leveling.webp" },
+      { slug: "jujutsu-kaisen", title: "Jujutsu Kaisen", japaneseTitle: "呪術廻戦", year: 2020, format: "TV" },
+      { slug: "chainsaw-man", title: "Chainsaw Man", japaneseTitle: "チェンソーマン", year: 2022, format: "TV" },
+      { slug: "frieren-beyond-journeys-end", title: "Frieren: Beyond Journey's End", japaneseTitle: "葬送のフリーレン", year: 2023, format: "TV" },
+      { slug: "solo-leveling", title: "Solo Leveling", japaneseTitle: "俺だけレベルアップな件", year: 2024, format: "TV" },
     ],
   },
 ];
@@ -252,7 +254,7 @@ const DECADE_TRACK = [
   { label: "2020s", count: "2026" },
 ];
 
-export function TimelineCinematic() {
+export function TimelineCinematic({ coversBySlug }: { coversBySlug: Readonly<Record<string, string | null>> }) {
   const [selectedDecade, setSelectedDecade] = useState("1980s");
   const carouselRef = useRef<HTMLDivElement>(null);
 
@@ -473,23 +475,24 @@ export function TimelineCinematic() {
           >
             {currentEra.anime.map((a) => (
               <div
-                key={a.slug}
+                key={a.title}
                 className="w-48 sm:w-56 shrink-0 group relative flex flex-col overflow-hidden rounded-xl border border-[#25282C] bg-[#111316] transition-all duration-300 hover:-translate-y-1 hover:border-crimson-500/70 hover:shadow-[0_0_20px_rgba(227,38,46,0.22)]"
               >
                 {/* Poster */}
                 <div className="relative aspect-[3/4] overflow-hidden bg-[#0A0C0E]">
-                  <Link href={`/anime/${a.slug}`} className="block h-full w-full">
+                  <Link href={a.href ?? `/anime/${a.slug}`} className="block h-full w-full">
                     <CoverArt
                       title={a.title}
                       japaneseTitle={a.japaneseTitle}
                       year={a.year}
                       format={a.format}
                       slug={a.slug}
-                      coverUrl={a.coverUrl}
+                      coverUrl={coversBySlug[a.slug] ?? a.coverUrl}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#111316] via-transparent to-black/20" />
                   </Link>
+                  <IMDbRatingBadge slug={a.slug} className="pointer-events-none absolute left-2.5 top-2.5 z-10" />
 
                   <div className="absolute top-2.5 right-2.5 z-10">
                     <button
@@ -505,7 +508,7 @@ export function TimelineCinematic() {
                 {/* Info */}
                 <div className="p-3.5 text-center flex-1 flex flex-col justify-between">
                   <div>
-                    <Link href={`/anime/${a.slug}`}>
+                    <Link href={a.href ?? `/anime/${a.slug}`}>
                       <h4 className="font-display text-sm font-bold tracking-tight text-paper transition-colors group-hover:text-crimson-400 line-clamp-1">
                         {a.title}
                       </h4>
