@@ -7,6 +7,7 @@ vi.mock("server-only", () => ({}));
 const mockPrisma = vi.hoisted(() => ({
   anime: {
     count: vi.fn(),
+    findFirst: vi.fn(),
     findMany: vi.fn(),
     findUnique: vi.fn(),
     groupBy: vi.fn(),

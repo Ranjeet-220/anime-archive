@@ -16,9 +16,8 @@ export async function GET(request: NextRequest) {
 
     const results: SearchResultDto[] = await searchAll(cleanQ, limit);
 
-    // Typo tolerance: pg_trgm similarity on anime titles. The extension may
-    // not be installed on every database, so this is best-effort.
-    if (cleanQ.length >= 3) {
+    // Try typo matches only when title and alias search found no anime.
+    if (cleanQ.length >= 3 && !results.some((result) => result.type === "anime")) {
       try {
         const rows = await prisma.$queryRaw<Array<{ slug: string }>>`
           SELECT slug FROM "Anime"
@@ -27,14 +26,13 @@ export async function GET(request: NextRequest) {
           LIMIT ${limit}
         `;
         if (Array.isArray(rows) && rows.length > 0) {
-          const known = new Set(results.filter((r) => r.type === "anime").map((r) => r.slug));
           const extra = rows
             .map((r) => r.slug)
-            .filter((slug): slug is string => typeof slug === "string" && slug.length > 0 && !known.has(slug));
+            .filter((slug): slug is string => typeof slug === "string" && slug.length > 0);
           if (extra.length > 0) {
             const found = await prisma.anime.findMany({
               where: { slug: { in: extra } },
-              select: { slug: true, title: true, japaneseTitle: true, year: true, format: true },
+              select: { slug: true, title: true, japaneseTitle: true, year: true, format: true, coverUrl: true },
             });
             for (const a of found) {
               const formatLabel =
@@ -56,6 +54,7 @@ export async function GET(request: NextRequest) {
                   .join(" · ") || null,
                 year: a.year,
                 format: a.format,
+                coverUrl: a.coverUrl,
               });
             }
           }

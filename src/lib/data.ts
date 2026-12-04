@@ -105,7 +105,7 @@ export async function getAnimeList(params: AnimeListParams = {}) {
   })();
 
   return cached(`anime:list:${JSON.stringify({ ...params, page, perPage })}`, CACHE_TTL_MS, async () => {
-    if (params.q) Object.assign(where, await animeTitleFilter(params.q));
+    if (params.q) Object.assign(where, await animeTitleFilter(params.q, where));
     const total = await prisma.anime.count({ where: where as never });
     const pages = Math.max(1, Math.ceil(total / perPage));
     const safePage = Math.min(page, pages);
@@ -289,6 +289,7 @@ export async function getTimelineData(): Promise<EraDto[]> {
         japaneseTitle: true,
         year: true,
         format: true,
+        coverUrl: true,
         eraId: true,
         studio: { select: { name: true } },
         director: { select: { name: true } },
@@ -305,6 +306,7 @@ export async function getTimelineData(): Promise<EraDto[]> {
         japaneseTitle: a.japaneseTitle,
         year: a.year,
         format: a.format,
+        coverUrl: a.coverUrl,
         studio: a.studio?.name ?? null,
         director: a.director?.name ?? null,
         synopsis: a.synopsis,
@@ -756,7 +758,22 @@ export async function getRecentEvents(limit = 12) {
 // Search
 // ---------------------------------------------------------------------------
 
-async function animeTitleFilter(term: string): Promise<Prisma.AnimeWhereInput> {
+async function animeTitleFilter(
+  term: string,
+  scope: Prisma.AnimeWhereInput = {}
+): Promise<Prisma.AnimeWhereInput> {
+  const exact: Prisma.AnimeWhereInput = {
+    OR: [
+      { title: { equals: term, mode: "insensitive" } },
+      { japaneseTitle: { equals: term, mode: "insensitive" } },
+    ],
+  };
+  const exactMatch = await prisma.anime.findFirst({
+    where: { AND: [scope, exact] },
+    select: { id: true },
+  });
+  if (exactMatch) return exact;
+
   // Prisma's string-list filter only supports whole, case-sensitive elements.
   const aliases = await prisma.$queryRaw<{ id: string }[]>`
     SELECT id FROM "Anime"
@@ -783,7 +800,7 @@ export async function searchAll(q: string, limit = 8): Promise<SearchResultDto[]
     animeTitleFilter(term).then((where) => prisma.anime.findMany({
       where,
       take: safeLimit,
-      select: { slug: true, title: true, japaneseTitle: true, year: true, format: true },
+      select: { slug: true, title: true, japaneseTitle: true, year: true, format: true, coverUrl: true },
     })),
     prisma.character.findMany({
       where: {
@@ -848,6 +865,7 @@ export async function searchAll(q: string, limit = 8): Promise<SearchResultDto[]
           .join(" · ") || null,
         year: a.year,
         format: a.format,
+        coverUrl: a.coverUrl,
       };
     })
   );
