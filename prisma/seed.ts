@@ -2,6 +2,7 @@ import { prisma } from "../src/lib/prisma";
 import reviewedFilmSources from "./seed-data/reviewed-film-sources.json";
 import { addNovemberReleases } from "./seed-data/november-2026";
 import { addFall2026Releases } from "./seed-data/fall-2026-releases";
+import { applyRecentReleaseDetails } from "./seed-data/recent-release-details";
 import bcrypt from "bcryptjs";
 import { eras, genres } from "./seed-data/eras-genres";
 import { studios } from "./seed-data/studios";
@@ -496,11 +497,12 @@ async function main() {
 
   const newReleases = await addNovemberReleases();
   const fallReleases = await addFall2026Releases();
+  await applyRecentReleaseDetails();
   const stats = {
     anime: allAnime.length + newReleases + fallReleases,
     studios: await prisma.studio.count(),
-    people: allPeople.length,
-    characters: allAnime.reduce((n, a) => n + a.characters.length, 0),
+    people: await prisma.person.count(),
+    characters: await prisma.character.count(),
     events: events.length,
   };
   console.log("Seed complete:", JSON.stringify(stats));

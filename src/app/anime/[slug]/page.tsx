@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronRight, Bookmark, Plus } from "lucide-react";
+import { ChevronRight, Bookmark, Plus, Play } from "lucide-react";
 import { AnimeCard } from "@/components/ui/anime-card";
 import { HistoryTimeline } from "@/components/anime/history-timeline";
 import { DetailTabs } from "@/components/anime/detail-tabs";
@@ -160,6 +160,15 @@ export default async function AnimeDetailPage({ params }: { params: Promise<{ sl
                 <Plus className="h-4 w-4 text-muted" />
                 <span>ADD TO COLLECTION</span>
               </button>
+              {anime.trailerUrl && isValidUrl(anime.trailerUrl) && (
+                <a
+                  href={anime.trailerUrl}
+                  className="inline-flex items-center gap-2 rounded-lg border border-line px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-paper transition-colors hover:border-crimson-500/60"
+                >
+                  <Play className="h-4 w-4" aria-hidden="true" />
+                  Watch trailer
+                </a>
+              )}
             </div>
           </div>
         </div>
@@ -181,6 +190,16 @@ export default async function AnimeDetailPage({ params }: { params: Promise<{ sl
               <p className="text-sm sm:text-base leading-relaxed text-[#D8D8D8] font-normal">
                 {anime.synopsis || "No synopsis available for this historical record."}
               </p>
+              {anime.productionHistory && (
+                <>
+                  <h3 className="mt-6 mb-3 font-display text-xs font-bold uppercase tracking-[0.2em] text-muted">
+                    Production
+                  </h3>
+                  <p className="text-sm sm:text-base leading-relaxed text-[#D8D8D8]">
+                    {anime.productionHistory}
+                  </p>
+                </>
+              )}
             </section>
 
             {/* HISTORICAL TIMELINE PANEL */}
@@ -225,9 +244,13 @@ export default async function AnimeDetailPage({ params }: { params: Promise<{ sl
                           <p className="font-jp text-[10px] text-muted">{char.japaneseName}</p>
                         )}
                       </div>
-                      <span className="mt-2 text-[10px] uppercase tracking-wider text-crimson-400 font-semibold">
-                        {char.role ?? "Main"}
-                      </span>
+                      {char.voiceActorName ? (
+                        <span className="mt-2 text-xs text-muted">Voiced by {char.voiceActorName}</span>
+                      ) : (
+                        <span className="mt-2 text-[10px] uppercase tracking-wider text-crimson-400 font-semibold">
+                          {char.role ?? "Main"}
+                        </span>
+                      )}
                     </div>
                   ))}
                 </div>
