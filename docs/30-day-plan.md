@@ -27,7 +27,7 @@ and produces an honest commit (real change, real date).
     and `next build` with a Postgres service container.
   - Cache npm downloads; upload the build log on failure.
 
-- [ ] **Day 3 — Security headers**
+- [x] **Day 3 — Security headers**
   - Add `headers()` in `next.config.ts`: `X-Content-Type-Options`,
     `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`, and a conservative
     CSP for the app + Three.js.
