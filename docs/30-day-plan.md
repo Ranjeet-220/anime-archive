@@ -33,7 +33,7 @@ and produces an honest commit (real change, real date).
     CSP for the app + Three.js.
   - Verify the pages still render with no CSP violations in the console.
 
-- [ ] **Day 4 — Auth helper tests**
+- [x] **Day 4 — Auth helper tests**
   - `src/lib/__tests__/auth.test.ts`: token round-trip, tampered token, expired
     token, and password hash/verify behavior.
   - Mock `server-only` and cookies; no database required.
