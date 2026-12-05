@@ -38,7 +38,7 @@ and produces an honest commit (real change, real date).
     token, and password hash/verify behavior.
   - Mock `server-only` and cookies; no database required.
 
-- [ ] **Day 5 — Seed-data integrity tests**
+- [x] **Day 5 — Seed-data integrity tests**
   - Assert unique anime/studio/person slugs, valid `eraSlug` references, unique
     anime titles, and no duplicate related links.
   - Import the seed data directly (no database).
