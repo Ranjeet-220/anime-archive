@@ -9,6 +9,7 @@ import { DetailTabs } from "@/components/anime/detail-tabs";
 import { RatingForm } from "@/components/anime/rating-form";
 import { WatchOptions } from "@/components/anime/watch-options";
 import { getSessionUser } from "@/lib/auth";
+import { buildAnimeBreadcrumbJsonLd, buildAnimeWorkJsonLd, serializeJsonLd } from "@/lib/anime-jsonld";
 import { getAnimeViewing } from "@/lib/anime-viewing";
 import { imdbSnapshotDate } from "@/lib/anime-imdb";
 import { getAnimeBySlug, getAnimeRecommendations, getAnimeSources, getUserAnimeRating } from "@/lib/data";
@@ -65,9 +66,19 @@ export default async function AnimeDetailPage({ params }: { params: Promise<{ sl
   const metaLine = [anime.year, formatText, durationText].filter(Boolean).join(" • ");
   const viewing = getAnimeViewing(anime.slug, anime.title);
   const ratingLogin = `/login?next=${encodeURIComponent(`/anime/${anime.slug}#section-reception`)}`;
+  const breadcrumbLd = buildAnimeBreadcrumbJsonLd(anime);
+  const workLd = buildAnimeWorkJsonLd(anime, heroImage);
 
   return (
     <div className="min-h-screen bg-[#050607] pb-24 text-paper">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(workLd) }}
+      />
       {/* 1. Breadcrumbs */}
       <div className="mx-auto max-w-[1720px] w-full px-4 pt-6 sm:px-8 lg:px-12">
         <nav className="flex items-center gap-2 text-xs text-[#9A9A9A]" aria-label="Breadcrumb">

@@ -57,7 +57,7 @@ and produces an honest commit (real change, real date).
 
 ## Week 2 — SEO and structured data
 
-- [ ] **Day 8 — Anime JSON-LD**
+- [x] **Day 8 — Anime JSON-LD**
   - Add `TVSeries`/`Movie` + `BreadcrumbList` JSON-LD to
     `src/app/anime/[slug]/page.tsx` (the only detail route missing it).
   - Validate with Google's Rich Results test structure.
