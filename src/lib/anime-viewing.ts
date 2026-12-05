@@ -23,18 +23,36 @@ const cyberpunkWatch = { platform: "Netflix", href: "https://www.netflix.com/in/
 
 const watchBySlug: Readonly<Record<string, readonly WatchLink[]>> = {
   "apothecary-diaries": [apothecaryWatch],
-  "the-apothecary-diaries": [apothecaryWatch],
   "the-apothecary-diaries-s2": [{ ...apothecaryWatch, note: "Select Season 2" }],
   "apothecary-diaries-season-3": [{ ...apothecaryWatch, note: "Select Season 3" }],
   "aoashi-season-2": [
     { platform: "Crunchyroll", href: "https://www.crunchyroll.com/series/G4PH0WX5J/aoashi", note: "Select Season 2" },
     { platform: "Prime Video", href: "https://www.primevideo.com/detail/0M3OW65W0A6WO5MA3SBUT5E2DI", note: "Crunchyroll channel" },
   ],
+  "attack-on-titan-the-final-chapters": [{ platform: "Prime Video", href: "https://www.primevideo.com/detail/0HXAZR61Q5R9MXE6C7D0WJ0H1Q", note: "Subscription" }],
   "black-clover": [cloverWatch],
   "black-clover-season-2": [{ ...cloverWatch, note: "Select the new season" }],
+  "cautious-hero-the-hero-is-overpowered-but-overly-cautious": [{
+    platform: "Muse Asia on YouTube",
+    href: "https://www.youtube.com/playlist?list=PLwLSw1_eDZl0hI_XedalMVIvHcVLOouiv",
+    note: "Free",
+    detail: "English subtitles",
+  }],
+  "crayon-shin-chan": [{
+    platform: "JioHotstar",
+    href: "https://www.hotstar.com/in/shows/shin-chan/1260020929",
+    note: "Free with ads",
+    detail: "Select episodes · Hindi / Tamil / Telugu",
+  }],
   "cyberpunk-edgerunners": [cyberpunkWatch],
   "cyberpunk-edgerunners-2": [{ ...cyberpunkWatch, note: "Select Season 2" }],
   "devils-crest": [{ platform: "Prime Video", href: "https://www.primevideo.com/detail/0J35D20PPSSNACER7Z6BEAHQFW" }],
+  "doraemon": [{
+    platform: "JioHotstar",
+    href: "https://www.hotstar.com/in/shows/doraemon/1260021004",
+    note: "Free with ads",
+    detail: "Select episodes · Hindi / Tamil / Telugu",
+  }],
   "dragon-ball-super-beerus": [{ platform: "Crunchyroll", href: "https://www.crunchyroll.com/series/GT00389311/dragon-ball-super-beerus" }],
   "firefly-wedding": [{ platform: "Crunchyroll", href: "https://www.crunchyroll.com/series/GT00383999/firefly-wedding" }],
   "fool-night": [{ platform: "Netflix", href: "https://www.netflix.com/in/title/81991076" }],

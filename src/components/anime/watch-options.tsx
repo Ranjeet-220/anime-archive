@@ -11,6 +11,7 @@ const platformLogos: Readonly<Record<string, string>> = {
   "Crunchyroll on Prime Video": "crunchyroll-prime",
   JioHotstar: "jiohotstar",
   "Movie Sphere+": "movie-sphere",
+  "Muse Asia on YouTube": "youtube",
   Netflix: "netflix",
   Plex: "plex",
   "Prime Video": "prime-video",
