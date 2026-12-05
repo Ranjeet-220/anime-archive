@@ -1334,11 +1334,6 @@ export const ADDITIONAL_RELATIONS: { animeSlug: string; relatedSlug: string; typ
     "type": "Sequel"
   },
   {
-    "animeSlug": "dragon-ball-z",
-    "relatedSlug": "dragon-ball",
-    "type": "Prequel"
-  },
-  {
     "animeSlug": "jujutsu-kaisen",
     "relatedSlug": "jujutsu-kaisen-0",
     "type": "Prequel"
