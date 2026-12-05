@@ -180,6 +180,7 @@ model Anime {
   @@index([status])
   @@index([eraId])
   @@index([studioId])
+  @@index([title(ops: raw("gin_trgm_ops"))], map: "Anime_title_trgm_idx", type: Gin)
 }
 
 model AnimeRelation {
@@ -233,6 +234,8 @@ model Studio {
 
   anime       Anime[]
   people      StudioPerson[]
+
+  @@index([name(ops: raw("gin_trgm_ops"))], map: "Studio_name_trgm_idx", type: Gin)
 }
 
 // ---------------------------------------------------------------------------
@@ -262,6 +265,8 @@ model Person {
   created      Anime[]        @relation("AnimeCreator")
   credits      PersonCredit[]
   studios      StudioPerson[]
+
+  @@index([name(ops: raw("gin_trgm_ops"))], map: "Person_name_trgm_idx", type: Gin)
 }
 
 model PersonCredit {

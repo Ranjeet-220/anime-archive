@@ -43,10 +43,13 @@ and produces an honest commit (real change, real date).
     anime titles, and no duplicate related links.
   - Import the seed data directly (no database).
 
-- [ ] **Day 6 — Search indexes**
+- [x] **Day 6 — Search indexes**
   - Prisma migration adding GIN trigram indexes on `Anime.title`, `Studio.name`,
     and `Person.name`.
   - Add an `EXPLAIN` check in the task notes to confirm the index is used.
+  - Notes (`EXPLAIN` on `animearchive`):
+    - `EXPLAIN SELECT slug FROM "Anime" WHERE title ILIKE '%akira%';` -> `Bitmap Heap Scan on "Anime"` / `Bitmap Index Scan on "Anime_title_trgm_idx"` (`cost=0.00..17.42`).
+    - With `SET LOCAL enable_seqscan = off` (small seeded tables), `Studio.name ILIKE '%ghibli%'` uses `Bitmap Index Scan on "Studio_name_trgm_idx"` and `Person.name ILIKE '%miyazaki%'` uses `Bitmap Index Scan on "Person_name_trgm_idx"`.
 
 - [ ] **Day 7 — Health endpoint**
   - `GET /api/health` returns `{ status, database, version, uptime }`.
