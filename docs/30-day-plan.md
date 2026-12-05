@@ -51,7 +51,7 @@ and produces an honest commit (real change, real date).
     - `EXPLAIN SELECT slug FROM "Anime" WHERE title ILIKE '%akira%';` -> `Bitmap Heap Scan on "Anime"` / `Bitmap Index Scan on "Anime_title_trgm_idx"` (`cost=0.00..17.42`).
     - With `SET LOCAL enable_seqscan = off` (small seeded tables), `Studio.name ILIKE '%ghibli%'` uses `Bitmap Index Scan on "Studio_name_trgm_idx"` and `Person.name ILIKE '%miyazaki%'` uses `Bitmap Index Scan on "Person_name_trgm_idx"`.
 
-- [ ] **Day 7 — Health endpoint**
+- [x] **Day 7 — Health endpoint**
   - `GET /api/health` returns `{ status, database, version, uptime }`.
   - Returns 503 when the DB ping fails; add a unit test for both branches.
 
