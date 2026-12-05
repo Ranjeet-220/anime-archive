@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonicalAlternates } from "@/lib/canonical";
 import Link from "next/link";
 import { Compass, MapPinned } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   title: "Guided Tours",
   description:
     "Curated journeys through anime history — themed walks from the first shorts of 1917 to the streaming era, linking the archive's records.",
-  alternates: { canonical: "/tours" },
+  alternates: canonicalAlternates("/tours"),
 };
 
 export default async function ToursPage() {

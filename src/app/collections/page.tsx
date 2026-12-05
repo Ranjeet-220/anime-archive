@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonicalAlternates } from "@/lib/canonical";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { AnimeCard } from "@/components/ui/anime-card";
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   title: "Collections",
   description:
     "Archive Editorial Selections — curated collections of landmark anime, from the most influential works to the classics of each decade.",
-  alternates: { canonical: "/collections" },
+  alternates: canonicalAlternates("/collections"),
 };
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";

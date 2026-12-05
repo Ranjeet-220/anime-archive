@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonicalAlternates } from "@/lib/canonical";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { getCreators, getHallOfLegends } from "@/lib/data";
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   title: "Creator Archive",
   description:
     "Directors, animators, manga artists, and writers whose work shaped anime history — from Osamu Tezuka and Hayao Miyazaki to the visionaries of today.",
-  alternates: { canonical: "/creators" },
+  alternates: canonicalAlternates("/creators"),
   openGraph: {
     title: "Creator Archive — Anime Archive",
     description:

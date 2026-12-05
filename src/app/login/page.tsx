@@ -7,6 +7,7 @@ import { LoginForm } from "@/components/user/login-form";
 export const metadata: Metadata = {
   title: "Sign in",
   description: "Sign in to Anime Archive.",
+  robots: { index: false, follow: true },
 };
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {

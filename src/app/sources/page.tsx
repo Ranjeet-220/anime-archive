@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonicalAlternates } from "@/lib/canonical";
 import Link from "next/link";
 import { ExternalLink, Landmark } from "lucide-react";
 import { prisma } from "@/lib/prisma";
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   title: "Sources and References",
   description:
     "Every documented source in the Anime Archive, grouped by entity: anime, studios, creators, and historical events — with verification status and date.",
-  alternates: { canonical: "/sources" },
+  alternates: canonicalAlternates("/sources"),
   openGraph: {
     title: "Sources and References — Anime Archive",
     description:

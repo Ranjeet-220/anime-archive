@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonicalAlternates } from "@/lib/canonical";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Compass, Film, Landmark, MapPin } from "lucide-react";
@@ -18,7 +19,7 @@ export async function generateMetadata({
   return {
     title: tour.title,
     description: tour.description ?? `Archive guided tour: ${tour.title}.`,
-    alternates: { canonical: `/tour/${tour.slug}` },
+    alternates: canonicalAlternates(`/tour/${tour.slug}`),
   };
 }
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonicalAlternates } from "@/lib/canonical";
 import Link from "next/link";
 import { Globe, MessageSquare, ShieldAlert } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   title: "Contact",
   description:
     "Contact the Anime Archive editorial team: general questions, corrections, press, and partnership inquiries. Takedown requests are handled via the content removal policy.",
-  alternates: { canonical: "/contact" },
+  alternates: canonicalAlternates("/contact"),
   openGraph: {
     title: "Contact — Anime Archive",
     description:

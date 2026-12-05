@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getSessionUser, canReview } from "@/lib/auth";
@@ -29,6 +30,10 @@ const NAV = [
   { href: "/admin/reports", label: "Reports", icon: ShieldCheck },
   { href: "/admin/import", label: "Import", icon: Database },
 ];
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const session = await getSessionUser();

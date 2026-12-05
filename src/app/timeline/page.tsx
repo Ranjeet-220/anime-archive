@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonicalAlternates } from "@/lib/canonical";
 import { getHallOfLegends, getStudioArchive, getTimelineData } from "@/lib/data";
 import { HistoryComparison } from "@/components/timeline/history-comparison";
 import { WorldAnimeComparison } from "@/components/timeline/world-anime-comparison";
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   title: "Anime Timeline — Historical Decades",
   description:
     "The complete timeline of anime history: seven eras from the first animated shorts of 1917 to the modern streaming age — set against a century of world history, with landmark works, studios, and creators.",
-  alternates: { canonical: "/timeline" },
+  alternates: canonicalAlternates("/timeline"),
 };
 
 export default async function TimelinePage() {

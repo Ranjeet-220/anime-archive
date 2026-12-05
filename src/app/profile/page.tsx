@@ -39,6 +39,7 @@ const BADGE_ICONS: Record<string, LucideIcon> = {
 export const metadata: Metadata = {
   title: "Your profile",
   description: "Your Anime Archive profile, collections, notes and ratings.",
+  robots: { index: false, follow: false },
 };
 
 export default async function ProfilePage() {

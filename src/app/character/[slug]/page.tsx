@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { canonicalAlternates } from "@/lib/canonical";
 import { notFound } from "next/navigation";
 import { Mic, Users } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
@@ -23,7 +24,7 @@ export async function generateMetadata({
     description: character.biography
       ? character.biography.split("\n\n")[0].slice(0, 160)
       : `Profile of ${character.name}${character.role ? `, ${character.role}` : ""}, who appears in ${character.anime?.title ?? "the archive"}.`,
-    alternates: { canonical: `/character/${character.slug}` },
+    alternates: canonicalAlternates(`/character/${character.slug}`),
   };
 }
 

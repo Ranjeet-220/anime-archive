@@ -10,6 +10,7 @@ import { FavoritesGrid } from "@/components/user/favorites-grid";
 export const metadata: Metadata = {
   title: "My favorites",
   description: "Your favorite anime.",
+  robots: { index: false, follow: false },
 };
 
 export default async function FavoritesPage() {

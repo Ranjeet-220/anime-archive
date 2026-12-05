@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonicalAlternates } from "@/lib/canonical";
 import Link from "next/link";
 import { Scale, ShieldAlert } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   title: "Copyright and Fair Use",
   description:
     "Anime Archive is an informational historical archive: it hosts no pirated anime, no episodes, no manga scans, and no unauthorized downloads. Copyright policy and fair-use notice.",
-  alternates: { canonical: "/copyright" },
+  alternates: canonicalAlternates("/copyright"),
   openGraph: {
     title: "Copyright and Fair Use — Anime Archive",
     description:

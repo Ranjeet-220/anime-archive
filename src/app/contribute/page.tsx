@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getSessionUser } from "@/lib/auth";
+import { canonicalAlternates } from "@/lib/canonical";
 import { prisma } from "@/lib/prisma";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Badge } from "@/components/ui/badge";
@@ -9,6 +10,7 @@ import { CONTRIBUTION_TYPE_LABELS, CONTRIBUTION_STATUS_LABELS } from "@/lib/form
 export const metadata: Metadata = {
   title: "Contribute",
   description: "Contribute corrections, new entries and sources to Anime Archive.",
+  alternates: canonicalAlternates("/contribute"),
 };
 
 export default async function ContributePage() {

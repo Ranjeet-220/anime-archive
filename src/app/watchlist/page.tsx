@@ -10,6 +10,7 @@ import { WatchlistTable } from "@/components/user/watchlist-table";
 export const metadata: Metadata = {
   title: "My watchlist",
   description: "Your anime watchlist, grouped by status.",
+  robots: { index: false, follow: false },
 };
 
 export default async function WatchlistPage() {

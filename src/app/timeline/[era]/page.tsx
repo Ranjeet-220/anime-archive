@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonicalAlternates } from "@/lib/canonical";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Boxes, CalendarDays } from "lucide-react";
@@ -138,7 +139,7 @@ export async function generateMetadata({ params }: EraPageProps): Promise<Metada
     description:
       era.description ??
       `Explore the ${era.name} era of anime history — ${era.anime.length} archived works and counting.`,
-    alternates: { canonical: `/timeline/${era.slug}` },
+    alternates: canonicalAlternates(`/timeline/${era.slug}`),
     openGraph: {
       title,
       description: era.description ?? undefined,

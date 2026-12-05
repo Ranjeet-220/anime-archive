@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { canonicalAlternates } from "@/lib/canonical";
 import { Search, Users } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { SectionHeading, Stat } from "@/components/ui/section-heading";
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   title: "Character Database",
   description:
     "A database of anime characters and their roles — from Astro Boy to the icons of the modern era, with voice actor information and the works they appear in.",
-  alternates: { canonical: "/characters" },
+  alternates: canonicalAlternates("/characters"),
   openGraph: {
     title: "Character Database — Anime Archive",
     description:

@@ -9,6 +9,7 @@ import { DetailTabs } from "@/components/anime/detail-tabs";
 import { RatingForm } from "@/components/anime/rating-form";
 import { WatchOptions } from "@/components/anime/watch-options";
 import { getSessionUser } from "@/lib/auth";
+import { canonicalAlternates } from "@/lib/canonical";
 import { buildAnimeBreadcrumbJsonLd, buildAnimeWorkJsonLd, serializeJsonLd } from "@/lib/anime-jsonld";
 import { getAnimeViewing } from "@/lib/anime-viewing";
 import { imdbSnapshotDate } from "@/lib/anime-imdb";
@@ -29,7 +30,7 @@ export async function generateMetadata({
   return {
     title: `${anime.title} — Anime Archive`,
     description,
-    alternates: { canonical: `/anime/${anime.slug}` },
+    alternates: canonicalAlternates(`/anime/${anime.slug}`),
   };
 }
 

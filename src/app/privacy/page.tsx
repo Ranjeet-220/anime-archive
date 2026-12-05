@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonicalAlternates } from "@/lib/canonical";
 import Link from "next/link";
 import { Cookie, Database, ShieldCheck, Trash2 } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "Anime Archive’s privacy policy: no tracking beyond necessary functionality, no third-party ad networks, no selling of data. What we store, and how to request deletion.",
-  alternates: { canonical: "/privacy" },
+  alternates: canonicalAlternates("/privacy"),
   openGraph: {
     title: "Privacy Policy — Anime Archive",
     description:

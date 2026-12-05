@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonicalAlternates } from "@/lib/canonical";
 import { Info } from "lucide-react";
 import { getMuseumData } from "@/lib/data";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   title: "The 3D Museum",
   description:
     "Walk through the Anime Archive's 3D museum: seven rooms, one per era of Japanese animation, filled with floating exhibits from 1917 to today.",
-  alternates: { canonical: "/museum" },
+  alternates: canonicalAlternates("/museum"),
 };
 
 export default async function MuseumPage() {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonicalAlternates } from "@/lib/canonical";
 import { Suspense } from "react";
 import { Search } from "lucide-react";
 import { AnimeCard } from "@/components/ui/anime-card";
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   title: "Anime Catalog — Explore The History",
   description:
     "Browse the Anime Archive database — search, filter, and sort over a century of Japanese animation by year, decade, genre, studio, era, format, and more.",
-  alternates: { canonical: "/anime" },
+  alternates: canonicalAlternates("/anime"),
 };
 
 function toFilterValues(filters: ReturnType<typeof parseFilters>): FilterBarValues {

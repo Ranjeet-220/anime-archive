@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonicalAlternates } from "@/lib/canonical";
 import Link from "next/link";
 import { BarChart3, Info } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   title: "Rankings — The Archive's Top 60",
   description:
     "Seven curated lenses on a century of anime: Most Popular, Most Watched, Highest Rated, Most Influential, Global Icons, Popular in India, and Historical Milestones.",
-  alternates: { canonical: "/rankings" },
+  alternates: canonicalAlternates("/rankings"),
 };
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonicalAlternates } from "@/lib/canonical";
 import Link from "next/link";
 import { AlertTriangle, Scale, ScrollText, UserX } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   title: "Terms of Service",
   description:
     "The terms of service for using Anime Archive: acceptable use, accounts, user content license, contribution review, and disclaimers.",
-  alternates: { canonical: "/terms" },
+  alternates: canonicalAlternates("/terms"),
   openGraph: {
     title: "Terms of Service — Anime Archive",
     description:

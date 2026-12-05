@@ -7,6 +7,7 @@ import { RegisterForm } from "@/components/user/register-form";
 export const metadata: Metadata = {
   title: "Create an account",
   description: "Join Anime Archive and start building your watchlist, favorites and collections.",
+  robots: { index: false, follow: true },
 };
 
 export default async function RegisterPage() {

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { canonicalAlternates } from "@/lib/canonical";
 import { notFound } from "next/navigation";
 import { ExternalLink, Landmark, MapPin, Users } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
@@ -24,7 +25,7 @@ export async function generateMetadata({
     description: studio.history
       ? studio.history.split("\n\n")[0].slice(0, 160)
       : `Profile of the animation studio ${studio.name}, founded ${studio.foundedYear ?? "at an unknown date"}.`,
-    alternates: { canonical: `/studio/${studio.slug}` },
+    alternates: canonicalAlternates(`/studio/${studio.slug}`),
   };
 }
 

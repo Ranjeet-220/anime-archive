@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonicalAlternates } from "@/lib/canonical";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { getStudios, getStudioArchive } from "@/lib/data";
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   title: "Studio Archive",
   description:
     "Documentation of the animation studios that built anime history — from Toei and Mushi Production to Studio Ghibli and MAPPA — with founding years, status, and major works.",
-  alternates: { canonical: "/studios" },
+  alternates: canonicalAlternates("/studios"),
   openGraph: {
     title: "Studio Archive — Anime Archive",
     description:

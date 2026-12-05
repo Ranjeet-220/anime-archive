@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { canonicalAlternates } from "@/lib/canonical";
 import { Tags } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   title: "Genres",
   description:
     "Browse anime by genre — action, science fiction, romance, horror, and more. Genre classification is editorial; a work may belong to multiple genres.",
-  alternates: { canonical: "/genres" },
+  alternates: canonicalAlternates("/genres"),
   openGraph: {
     title: "Genres — Anime Archive",
     description:

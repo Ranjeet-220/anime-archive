@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonicalAlternates } from "@/lib/canonical";
 import Link from "next/link";
 import { CheckCircle2, ClipboardCheck } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   title: "Quizzes",
   description:
     "Test your knowledge of anime history — from the first shorts of 1917 to the modern masters — and earn archive badges.",
-  alternates: { canonical: "/quizzes" },
+  alternates: canonicalAlternates("/quizzes"),
 };
 
 export default async function QuizzesPage() {

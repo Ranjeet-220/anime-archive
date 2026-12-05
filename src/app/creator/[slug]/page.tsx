@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { canonicalAlternates } from "@/lib/canonical";
 import { notFound } from "next/navigation";
 import { Award, Film, MapPin, Star } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
@@ -23,7 +24,7 @@ export async function generateMetadata({
     description: person.biography
       ? person.biography.split("\n\n")[0].slice(0, 160)
       : `Profile of ${person.name}${person.role ? `, ${person.role}` : ""}.`,
-    alternates: { canonical: `/creator/${person.slug}` },
+    alternates: canonicalAlternates(`/creator/${person.slug}`),
   };
 }
 

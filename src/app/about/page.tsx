@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonicalAlternates } from "@/lib/canonical";
 import Link from "next/link";
 import { BookOpen, Landmark, Library, MessageSquare, Scale } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   title: "About the Archive",
   description:
     "Anime Archive is a nonprofit-style digital museum and historical encyclopedia of Japanese animation — covering 1917 to the present with sourced, verified facts.",
-  alternates: { canonical: "/about" },
+  alternates: canonicalAlternates("/about"),
   openGraph: {
     title: "About the Archive — Anime Archive",
     description:

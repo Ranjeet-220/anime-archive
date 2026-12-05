@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { canonicalAlternates } from "@/lib/canonical";
 import { Inter, Noto_Sans_JP, Space_Grotesk, Playfair_Display } from "next/font/google";
 import { SiteNav } from "@/components/layout/site-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -69,9 +70,7 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
-  alternates: {
-    canonical: "/",
-  },
+  alternates: canonicalAlternates("/"),
 };
 
 export const viewport: Viewport = {

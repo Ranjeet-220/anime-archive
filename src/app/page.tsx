@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonicalAlternates } from "@/lib/canonical";
 import Link from "next/link";
 import { getEras, getHomepageData, getOnThisDay } from "@/lib/data";
 import { AnimeCard, type AnimeCardData } from "@/components/ui/anime-card";
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   title: "Anime Archive — Walk Through the History of Anime",
   description:
     "Step into the Anime Archive: a digital museum and historical encyclopedia of Japanese animation. Explore eras, studios, creators, and landmark works from 1917 to today.",
-  alternates: { canonical: "/" },
+  alternates: canonicalAlternates("/"),
 };
 
 const WEBSITE_SCHEMA = {

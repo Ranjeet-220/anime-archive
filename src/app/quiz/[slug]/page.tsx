@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonicalAlternates } from "@/lib/canonical";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { QuizRunner, type QuizRunnerQuestion } from "@/components/user/quiz-runner";
@@ -17,7 +18,7 @@ export async function generateMetadata({
   return {
     title: quiz.title,
     description: quiz.description ?? `Archive examination: ${quiz.title}.`,
-    alternates: { canonical: `/quiz/${quiz.slug}` },
+    alternates: canonicalAlternates(`/quiz/${quiz.slug}`),
   };
 }
 

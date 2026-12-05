@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonicalAlternates } from "@/lib/canonical";
 import Link from "next/link";
 import { Clock, Flag, MessageSquare, ShieldAlert } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   title: "Content Removal",
   description:
     "How to request removal of a listing or placeholder artwork from Anime Archive. The archive hosts no copyrighted media; takedown requests are handled within 7–14 business days.",
-  alternates: { canonical: "/content-removal" },
+  alternates: canonicalAlternates("/content-removal"),
   openGraph: {
     title: "Content Removal — Anime Archive",
     description:

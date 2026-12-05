@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonicalAlternates } from "@/lib/canonical";
 import Link from "next/link";
 import {
   CircleDashed,
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   title: "Methodology and Standards",
   description:
     "How Anime Archive collects, verifies, and publishes its records: source hierarchy, verification workflow, contribution and import pipelines, and editorial policy.",
-  alternates: { canonical: "/methodology" },
+  alternates: canonicalAlternates("/methodology"),
   openGraph: {
     title: "Methodology and Standards — Anime Archive",
     description:

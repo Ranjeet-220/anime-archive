@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonicalAlternates } from "@/lib/canonical";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { MoviesIndex } from "@/components/anime/movies-index";
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   title: "Anime Movies",
   description:
     "The Anime Archive's theatrical film index — from the first surviving short of 1917 to modern award-winning landmarks, grouped by era.",
-  alternates: { canonical: "/movies" },
+  alternates: canonicalAlternates("/movies"),
 };
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";

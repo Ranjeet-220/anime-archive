@@ -62,7 +62,7 @@ and produces an honest commit (real change, real date).
     `src/app/anime/[slug]/page.tsx` (the only detail route missing it).
   - Validate with Google's Rich Results test structure.
 
-- [ ] **Day 9 — Canonical URL audit**
+- [x] **Day 9 — Canonical URL audit**
   - Ensure every indexable route sets `alternates.canonical`; add a test that
     walks the route list and asserts the helper is called.
 
