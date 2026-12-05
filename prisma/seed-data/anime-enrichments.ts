@@ -1399,13 +1399,13 @@ export const ADDITIONAL_RELATIONS: { animeSlug: string; relatedSlug: string; typ
     "type": "Prequel"
   },
   {
-    "animeSlug": "the-apothecary-diaries",
+    "animeSlug": "apothecary-diaries",
     "relatedSlug": "the-apothecary-diaries-s2",
     "type": "Sequel"
   },
   {
     "animeSlug": "the-apothecary-diaries-s2",
-    "relatedSlug": "the-apothecary-diaries",
+    "relatedSlug": "apothecary-diaries",
     "type": "Prequel"
   },
   {
