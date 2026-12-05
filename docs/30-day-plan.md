@@ -22,7 +22,7 @@ and produces an honest commit (real change, real date).
   - Add the missing `test` script (`vitest run`) documented in the README.
   - Done when `npm run lint`, `npm run typecheck`, and `npm test` are green.
 
-- [ ] **Day 2 — Add CI workflow**
+- [x] **Day 2 — Add CI workflow**
   - `.github/workflows/ci.yml`: on push/PR run install, lint, typecheck, tests,
     and `next build` with a Postgres service container.
   - Cache npm downloads; upload the build log on failure.
