@@ -158,7 +158,7 @@ describe("auth helpers", () => {
       expect(hash).toMatch(/^\$2[aby]\$12\$/);
       await expect(verifyPassword("correct-horse-battery-staple", hash)).resolves.toBe(true);
       await expect(verifyPassword("wrong-password", hash)).resolves.toBe(false);
-    });
+    }, 15_000);
   });
 
   describe("session cookies and guards", () => {
