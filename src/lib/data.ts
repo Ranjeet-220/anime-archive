@@ -219,6 +219,29 @@ export async function getAnimeSources(entityId: string) {
   );
 }
 
+/** Fetch the most recently updated anime entries for syndication feeds. */
+export async function getRecentUpdatedAnime(limit = 50) {
+  const safeLimit = Math.max(1, Math.min(100, Math.floor(limit)));
+  return cached(`anime:recentUpdated:${safeLimit}`, CACHE_TTL_MS, () =>
+    prisma.anime.findMany({
+      orderBy: [{ updatedAt: "desc" }, { slug: "asc" }],
+      take: safeLimit,
+      select: {
+        slug: true,
+        title: true,
+        japaneseTitle: true,
+        synopsis: true,
+        year: true,
+        format: true,
+        updatedAt: true,
+        studio: { select: { name: true } },
+        era: { select: { name: true } },
+        genres: { select: { name: true } },
+      },
+    })
+  );
+}
+
 // ---------------------------------------------------------------------------
 // Eras
 // ---------------------------------------------------------------------------

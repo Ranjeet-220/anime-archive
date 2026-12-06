@@ -97,6 +97,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${inter.variable} ${spaceGrotesk.variable} ${playfair.variable} ${notoSansJp.variable} h-full antialiased`}
     >
+      <head>
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title="Anime Archive — Recently Updated Works"
+          href="/feed.xml"
+        />
+      </head>
       <body className="min-h-full flex flex-col bg-ink text-paper selection:bg-crimson-500 selection:text-white">
         <SkipLink />
         <SiteNav />
