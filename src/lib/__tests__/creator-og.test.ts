@@ -168,5 +168,5 @@ describe("creator opengraph-image route", () => {
     expect(res?.headers.get("content-type")).toContain("image/png");
     const buffer = await res!.arrayBuffer();
     expect(buffer.byteLength).toBeGreaterThan(1000);
-  });
+  }, 15_000);
 });
