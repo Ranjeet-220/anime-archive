@@ -66,7 +66,7 @@ and produces an honest commit (real change, real date).
   - Ensure every indexable route sets `alternates.canonical`; add a test that
     walks the route list and asserts the helper is called.
 
-- [ ] **Day 10 — Studio OG images**
+- [x] **Day 10 — Studio OG images**
   - `src/app/studio/[slug]/opengraph-image.tsx` with studio name, years, and
     catalog size, matching the anime OG style.
 
