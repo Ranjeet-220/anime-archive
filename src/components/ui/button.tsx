@@ -67,10 +67,11 @@ export function LinkButton({
   className,
   children,
   href,
+  prefetch,
   ...props
-}: CommonProps & { href: string } & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href">) {
+}: CommonProps & { href: string; prefetch?: boolean } & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href">) {
   return (
-    <Link href={href} className={cn(base, variants[variant], sizes[size], className)} {...props}>
+    <Link href={href} prefetch={prefetch} className={cn(base, variants[variant], sizes[size], className)} {...props}>
       {children}
     </Link>
   );

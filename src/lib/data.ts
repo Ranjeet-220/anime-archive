@@ -219,6 +219,17 @@ export async function getAnimeSources(entityId: string) {
   );
 }
 
+/** Fetch all anime slugs for lightweight random discovery and routing. */
+export async function getAnimeSlugs(): Promise<string[]> {
+  return cached("anime:slugs", CACHE_TTL_MS, async () => {
+    const rows = await prisma.anime.findMany({
+      select: { slug: true },
+      orderBy: { slug: "asc" },
+    });
+    return rows.map((row) => row.slug);
+  });
+}
+
 /** Fetch the most recently updated anime entries for syndication feeds. */
 export async function getRecentUpdatedAnime(limit = 50) {
   const safeLimit = Math.max(1, Math.min(100, Math.floor(limit)));

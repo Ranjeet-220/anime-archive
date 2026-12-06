@@ -36,6 +36,7 @@ const MENU_GROUPS = [
     { href: "/gallery/create", label: "Gallery builder" },
     { href: "/tours", label: "Guided tours" },
     { href: "/quizzes", label: "Quizzes" },
+    { href: "/anime/random", label: "Surprise me" },
   ] },
   { label: "Your library", links: [
     { href: "/watchlist", label: "Watchlist" },
@@ -187,7 +188,13 @@ export function SiteNavClient({ session }: { session: SessionUser | null }) {
                   <ul className="grid grid-cols-2 gap-x-3 sm:grid-cols-1">
                     {group.links.map((item) => (
                       <li key={item.href}>
-                        <Link href={item.href} onClick={() => setMenuOpen(false)} aria-current={isActive(pathname, item.href) ? "page" : undefined} className={cn("flex min-h-11 items-center rounded px-3 text-sm hover:bg-charcoal", isActive(pathname, item.href) ? "bg-charcoal text-crimson-300" : "text-paper-2")}>
+                        <Link
+                          href={item.href}
+                          prefetch={item.href === "/anime/random" ? false : undefined}
+                          onClick={() => setMenuOpen(false)}
+                          aria-current={isActive(pathname, item.href) ? "page" : undefined}
+                          className={cn("flex min-h-11 items-center rounded px-3 text-sm hover:bg-charcoal", isActive(pathname, item.href) ? "bg-charcoal text-crimson-300" : "text-paper-2")}
+                        >
                           {item.label}
                         </Link>
                       </li>

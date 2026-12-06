@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { canonicalAlternates } from "@/lib/canonical";
 import { Suspense } from "react";
-import { Search } from "lucide-react";
+import { Search, Shuffle } from "lucide-react";
 import { AnimeCard } from "@/components/ui/anime-card";
 import { Pagination } from "@/components/ui/pagination";
 import { EmptyState, LoadingGrid } from "@/components/ui/empty-state";
@@ -95,10 +95,19 @@ export default async function AnimeCatalogPage({
         {/* Main Catalog Content */}
         <div className="flex-1 min-w-0">
           {/* Header */}
-          <div className="mb-6">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <h1 className="font-display text-2xl sm:text-4xl font-semibold tracking-tight text-paper">
               Anime catalog
             </h1>
+            <LinkButton
+              href="/anime/random"
+              prefetch={false}
+              variant="outline"
+              size="sm"
+            >
+              <Shuffle className="h-3.5 w-3.5" aria-hidden />
+              Surprise me
+            </LinkButton>
           </div>
 
           {/* Search and Filters Bar */}
