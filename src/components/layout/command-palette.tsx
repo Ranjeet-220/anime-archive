@@ -20,6 +20,7 @@ import {
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { isEditableTarget } from "@/lib/shortcuts";
 import type { SearchResultDto } from "@/lib/types";
 
 export type FilterType = "all" | "anime" | "movies" | "creators" | "studios" | "events";
@@ -159,9 +160,14 @@ function getItemBadgeLabel(item: SearchResultDto): string {
 export interface CommandPaletteProps {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
+  onOpenShortcuts?: () => void;
 }
 
-export function CommandPalette({ open: controlledOpen, onOpenChange }: CommandPaletteProps) {
+export function CommandPalette({
+  open: controlledOpen,
+  onOpenChange,
+  onOpenShortcuts,
+}: CommandPaletteProps) {
   const router = useRouter();
   const listboxId = useId();
   const [internalOpen, setInternalOpen] = useState(false);
@@ -303,8 +309,11 @@ export function CommandPalette({ open: controlledOpen, onOpenChange }: CommandPa
       }
       if (
         e.key === "/" &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.altKey &&
         !isOpen &&
-        !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)
+        !isEditableTarget(e.target)
       ) {
         e.preventDefault();
         setIsOpen(true);
@@ -936,6 +945,21 @@ export function CommandPalette({ open: controlledOpen, onOpenChange }: CommandPa
               </kbd>{" "}
               dismiss
             </span>
+            {onOpenShortcuts ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setIsOpen(false);
+                  onOpenShortcuts();
+                }}
+                className="hidden sm:inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-muted hover:bg-charcoal hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson-400 cursor-pointer"
+              >
+                <kbd className="rounded border border-line-2 bg-charcoal px-1 text-[10px] font-mono">
+                  ?
+                </kbd>{" "}
+                shortcuts
+              </button>
+            ) : null}
           </div>
           <span className="hidden sm:inline-block text-[10px] tracking-wider text-faint font-mono uppercase">
             Anime Archive Museum

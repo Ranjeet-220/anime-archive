@@ -1,12 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Bookmark, Clock, Home, Menu, Search, Tv, User, X } from "lucide-react";
+import { Bookmark, Clock, Home, Keyboard, Menu, Search, Tv, User, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import {
+  isEditableTarget,
+  resolveGoChordRoute,
+  shouldOpenShortcutsHelp,
+} from "@/lib/shortcuts";
 import type { SessionUser } from "@/lib/auth";
 import { CommandPalette } from "@/components/layout/command-palette";
+import { ShortcutsHelpDialog } from "@/components/layout/shortcuts-help-dialog";
 
 const PRIMARY_LINKS = [
   { href: "/anime", label: "Anime" },
@@ -44,10 +50,72 @@ function isActive(pathname: string, href: string) {
 
 export function SiteNavClient({ session }: { session: SessionUser | null }) {
   const pathname = usePathname();
+  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const pendingGoChordRef = useRef(false);
+  const chordTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    function clearGoChord() {
+      pendingGoChordRef.current = false;
+      if (chordTimeoutRef.current) {
+        clearTimeout(chordTimeoutRef.current);
+        chordTimeoutRef.current = null;
+      }
+    }
+
+    function handleGlobalShortcuts(event: KeyboardEvent) {
+      if (shouldOpenShortcutsHelp(event)) {
+        event.preventDefault();
+        clearGoChord();
+        setMenuOpen(false);
+        setCommandPaletteOpen(false);
+        setShortcutsOpen((prev) => !prev);
+        return;
+      }
+
+      if (
+        commandPaletteOpen ||
+        shortcutsOpen ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey ||
+        isEditableTarget(event.target)
+      ) {
+        clearGoChord();
+        return;
+      }
+
+      if (pendingGoChordRef.current) {
+        const route = resolveGoChordRoute(event.key);
+        clearGoChord();
+        if (route) {
+          event.preventDefault();
+          setMenuOpen(false);
+          router.push(route);
+        }
+        return;
+      }
+
+      if (event.key.toLowerCase() === "g") {
+        pendingGoChordRef.current = true;
+        chordTimeoutRef.current = setTimeout(() => {
+          pendingGoChordRef.current = false;
+          chordTimeoutRef.current = null;
+        }, 1000);
+      }
+    }
+
+    window.addEventListener("keydown", handleGlobalShortcuts);
+    return () => {
+      clearGoChord();
+      window.removeEventListener("keydown", handleGlobalShortcuts);
+    };
+  }, [commandPaletteOpen, shortcutsOpen, router]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -88,6 +156,20 @@ export function SiteNavClient({ session }: { session: SessionUser | null }) {
             <Search className="h-5 w-5" aria-hidden />
             <span className="hidden text-sm xl:inline">Search</span>
           </button>
+          <button
+            type="button"
+            onClick={() => {
+              setMenuOpen(false);
+              setCommandPaletteOpen(false);
+              setShortcutsOpen(true);
+            }}
+            aria-label="Keyboard shortcuts"
+            aria-keyshortcuts="?"
+            title="Keyboard shortcuts (?)"
+            className="hidden h-11 min-w-11 items-center justify-center rounded text-muted hover:bg-charcoal hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson-400 sm:inline-flex"
+          >
+            <Keyboard className="h-5 w-5" aria-hidden />
+          </button>
           <Link href={session ? "/profile" : "/login"} onClick={() => setMenuOpen(false)} aria-label={session ? "Your profile" : "Sign in"} className="hidden h-11 min-w-11 items-center justify-center rounded text-sm text-muted hover:bg-charcoal hover:text-paper sm:inline-flex">
             {session ? <span className="font-bold">{(session.name || session.username).slice(0, 1).toUpperCase()}</span> : <User className="h-5 w-5" aria-hidden />}
           </Link>
@@ -114,10 +196,36 @@ export function SiteNavClient({ session }: { session: SessionUser | null }) {
                 </div>
               ))}
             </div>
+            <div className="mx-auto flex max-w-[1720px] items-center justify-between border-t border-line px-4 py-3 sm:px-8 lg:px-12">
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  setShortcutsOpen(true);
+                }}
+                aria-keyshortcuts="?"
+                className="inline-flex items-center gap-2 rounded px-2 py-1.5 text-xs text-muted hover:bg-charcoal hover:text-paper"
+              >
+                <Keyboard className="h-4 w-4" aria-hidden />
+                Keyboard shortcuts
+                <kbd className="rounded border border-line-2 bg-charcoal px-1.5 py-0.5 font-mono text-[10px]">
+                  ?
+                </kbd>
+              </button>
+            </div>
           </nav>
         )}
       </header>
-      <CommandPalette open={commandPaletteOpen} onOpenChange={setCommandPaletteOpen} />
+      <CommandPalette
+        open={commandPaletteOpen}
+        onOpenChange={setCommandPaletteOpen}
+        onOpenShortcuts={() => setShortcutsOpen(true)}
+      />
+      <ShortcutsHelpDialog
+        open={shortcutsOpen}
+        onOpenChange={setShortcutsOpen}
+        onOpenCommandPalette={() => setCommandPaletteOpen(true)}
+      />
       <nav aria-label="Mobile navigation" className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-ink/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden">
         <div className="grid grid-cols-5">
           {[
