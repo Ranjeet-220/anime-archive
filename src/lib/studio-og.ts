@@ -1,6 +1,11 @@
+import {
+  OG_IMAGE_SIZE,
+  buildOgImageMetadata,
+  getOgTitleSize,
+} from "@/lib/og";
 import { pluralize, truncate } from "@/lib/utils";
 
-export const STUDIO_OG_SIZE = { width: 1200, height: 630 } as const;
+export const STUDIO_OG_SIZE = OG_IMAGE_SIZE;
 
 export interface StudioOgAnime {
   title: string;
@@ -32,12 +37,7 @@ export interface StudioOgData {
 }
 
 /** Choose a display font size that keeps long studio names inside the 1200x630 card. */
-export function getStudioTitleSize(name: string): number {
-  if (name.length > 34) return 46;
-  if (name.length > 26) return 56;
-  if (name.length > 18) return 66;
-  return 78;
-}
+export const getStudioTitleSize = getOgTitleSize;
 
 /** Format a studio's active or historical year span from founded year, status, and catalog years. */
 export function formatStudioYears(
@@ -119,13 +119,5 @@ export function buildStudioOgData(studio: StudioOgInput): StudioOgData {
 export function buildStudioImageMetadata(
   studio: Pick<StudioOgInput, "name"> | null | undefined
 ) {
-  if (!studio) return [];
-  return [
-    {
-      id: "default",
-      alt: `${studio.name} — Anime Archive`,
-      ...STUDIO_OG_SIZE,
-      contentType: "image/png",
-    },
-  ];
+  return buildOgImageMetadata(studio?.name);
 }
