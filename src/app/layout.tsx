@@ -51,6 +51,17 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Anime Archive" }],
   creator: "Anime Archive",
+  applicationName: "Anime Archive",
+  icons: {
+    apple: [
+      { url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Anime Archive",
+  },
   openGraph: {
     type: "website",
     siteName: "Anime Archive",
