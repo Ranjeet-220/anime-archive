@@ -488,7 +488,10 @@ export function TimelineCinematic({ coversBySlug }: { coversBySlug: Readonly<Rec
                       format={a.format}
                       slug={a.slug}
                       coverUrl={coversBySlug[a.slug] ?? a.coverUrl}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      sizes="(min-width: 640px) 224px, 192px"
+                      quality={80}
+                      className="h-full w-full"
+                      imgClassName="transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#111316] via-transparent to-black/20" />
                   </Link>

@@ -96,6 +96,8 @@ export default async function RankingsPage() {
                         format={item.anime.format}
                         slug={item.anime.slug}
                         coverUrl={item.anime.coverUrl}
+                        sizes="56px"
+                        quality={75}
                         className="absolute inset-0 h-full w-full"
                       />
                     </span>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, ChevronRight, Bookmark, Play, Plus, Star } from "lucide-react";
 import { AnimeCard } from "@/components/ui/anime-card";
+import { AnimeHeroCover } from "@/components/anime/anime-hero-cover";
 import { HistoryTimeline } from "@/components/anime/history-timeline";
 import { DetailTabs } from "@/components/anime/detail-tabs";
 import { RatingForm } from "@/components/anime/rating-form";
@@ -100,24 +101,14 @@ export default async function AnimeDetailPage({ params }: { params: Promise<{ sl
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-10 items-center">
           {/* Left: Full Uncut Cinematic Poster Artwork */}
           <div className="relative lg:col-span-5 xl:col-span-4 flex justify-center items-center">
-            <div className="relative w-full max-w-[380px] aspect-[2/3] sm:aspect-[3/4] rounded-2xl overflow-hidden border border-[#25282C] bg-[#111316] shadow-[0_0_40px_rgba(0,0,0,0.85)] group">
-              {/* Blurred Ambient Background Glow */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={heroImage}
-                alt=""
-                aria-hidden
-                className="absolute inset-0 h-full w-full object-cover blur-2xl opacity-40 scale-110 pointer-events-none select-none"
-              />
-              {/* Full Sharp Poster (100% visible, object-contain) */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={heroImage}
-                alt={`${anime.title} poster artwork`}
-                className="relative z-10 h-full w-full object-contain object-center transition-transform duration-500 group-hover:scale-[1.02]"
-              />
-              <div className="absolute inset-0 z-20 pointer-events-none bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60" />
-            </div>
+            <AnimeHeroCover
+              title={anime.title}
+              japaneseTitle={anime.japaneseTitle}
+              year={anime.year}
+              format={anime.format}
+              slug={anime.slug}
+              heroImage={heroImage}
+            />
           </div>
 
           {/* Right: Anime Details & Actions */}

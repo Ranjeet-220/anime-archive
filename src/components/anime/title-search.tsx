@@ -171,11 +171,13 @@ export function AnimeTitleInput({
               )}
             >
               {suggestion.coverUrl ? (
-                <span className="h-9 w-7 shrink-0 overflow-hidden rounded bg-ink" aria-hidden="true">
+                <span className="relative h-9 w-7 shrink-0 overflow-hidden rounded bg-ink" aria-hidden="true">
                   <CoverArt
                     title={suggestion.title}
                     slug={suggestion.slug}
                     coverUrl={suggestion.coverUrl}
+                    sizes="28px"
+                    quality={75}
                     className="h-full w-full"
                   />
                 </span>

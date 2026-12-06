@@ -57,7 +57,7 @@ const ERA_PALETTES: { match: (y: number | null) => boolean; palette: PosterPalet
   },
 ];
 
-function paletteFor(year: number | null): PosterPalette {
+export function getEraPosterPalette(year: number | null): PosterPalette {
   return (ERA_PALETTES.find((p) => p.match(year)) ?? ERA_PALETTES[ERA_PALETTES.length - 1]).palette;
 }
 
@@ -93,7 +93,7 @@ export function AnimePoster({
   className,
 }: AnimePosterProps) {
   const seed = hash(slug);
-  const p = paletteFor(year ?? null);
+  const p = getEraPosterPalette(year ?? null);
   const W = 300;
   const H = 400;
   const jp = (japaneseTitle ?? "").trim() || null;

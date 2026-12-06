@@ -1,11 +1,22 @@
+import Image from "next/image";
 import { LinkButton } from "@/components/ui/button";
+import { buildCoverBlurDataUrl } from "@/lib/cover-image";
 
 export function HeroCinematic() {
   return (
     <section className="relative flex min-h-[65svh] items-center overflow-hidden border-b border-line bg-ink lg:min-h-[70vh]">
       <div className="absolute inset-0" aria-hidden="true">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/museum-hero.jpg" alt="" className="h-full w-full object-cover" loading="eager" fetchPriority="high" />
+        <Image
+          src="/images/museum-hero.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          quality={80}
+          placeholder="blur"
+          blurDataURL={buildCoverBlurDataUrl(1990)}
+          className="object-cover"
+        />
         <div className="absolute inset-0 bg-linear-to-r from-ink/80 via-ink/60 to-ink/45 lg:from-ink/90 lg:via-ink/40 lg:via-50% lg:to-ink/5" />
         <div className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-ink to-transparent" />
       </div>
